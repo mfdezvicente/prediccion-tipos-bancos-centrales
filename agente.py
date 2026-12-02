@@ -321,7 +321,13 @@ def _llamar_claude_code(ruta_claude, sistema, prompt, esquema, anexo):
            "tokens_salida": u.get("output_tokens"),
            "coste_usd": datos.get("total_cost_usd"),
            "coste_fuente": "estimación de Claude Code (equivalente en la API; con suscripción no se cobra por llamada)",
-           "por_modelo": {m: {"tokens_entrada": v.get("inputTokens"), "tokens_salida": v.get("outputTokens"), "coste_usd": v.get("costUSD")}
+           # Por modelo: la respuesta la da Opus; Claude Code usa Haiku para una tarea auxiliar
+           # (lee la entrada y escribe ~30 tokens). Los documentos suelen llegar a Opus por la
+           # caché: escritura (cara) la primera vez y lectura (barata) si se repiten en 1 hora.
+           "por_modelo": {m: {"tokens_entrada": v.get("inputTokens"),
+                              "tokens_cache_escritura": v.get("cacheCreationInputTokens"),
+                              "tokens_cache_lectura": v.get("cacheReadInputTokens"),
+                              "tokens_salida": v.get("outputTokens"), "coste_usd": v.get("costUSD")}
                           for m, v in (datos.get("modelUsage") or {}).items()}}
     return salida, (", ".join(modelos) or PROVEEDORES["claude_code"]) + " (Claude Code)", uso
 

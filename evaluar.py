@@ -12,6 +12,7 @@ Uso:
   python evaluar.py --proveedor claude_code --periodo despues   (solo casos posteriores al corte)
   python evaluar.py --proveedor claude_code --version v2 --modos con_docs --repeticiones 3
   python evaluar.py --proveedor claude_code --pendientes        (predice los casos aún sin decidir)
+  python evaluar.py --reintentar-fallos resultados/<archivo>.json  (repite solo las llamadas fallidas)
 Salida: tabla en pantalla y en resultados/<fecha_hora>-<proveedor>-<versión>.md (+ .json con todo el detalle).
 """
 import argparse
@@ -100,73 +101,47 @@ def brier(r, real):
 ETIQUETA_VERSION = {"v1": "v1 (antes)", "v2": "v2 (después)"}
 
 
-def main():
-    sys.stdout.reconfigure(encoding="utf-8")  # la consola de Windows no imprime ✓/✗ en cp1252
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--proveedor", default="claude", choices=sorted(agente.PROVEEDORES))
-    ap.add_argument("--version", default="v1", choices=agente.VERSIONES, help="versión del agente")
-    ap.add_argument("--modos", default=",".join(MODOS))
-    ap.add_argument("--casos", default="", help="ids separados por comas (por defecto, todos)")
-    ap.add_argument("--periodo", default="todos", choices=["todos", "antes", "despues"],
-                    help="solo los casos anteriores o posteriores al corte del modelo elegido")
-    ap.add_argument("--repeticiones", type=int, default=1, help="veces que se repite cada llamada")
-    ap.add_argument("--pendientes", action="store_true",
-                    help="solo los casos aún sin decidir (real: null); sin esta opción se excluyen")
-    args = ap.parse_args()
-    modos = args.modos.split(",")
-    datos = json.loads((RAIZ / "casos.json").read_text(encoding="utf-8"))
-    modelo = agente.PROVEEDORES[args.proveedor]
-    casos = [c for c in datos["casos"] if (c.get("real") is None) == args.pendientes]
-    corte = datos["cortes_modelo"].get(modelo)
-    if corte is None:
-        sys.exit(f"casos.json no tiene la fecha de corte de {modelo}: añádela en cortes_modelo.")
-    fin_corte = ultimo_dia_mes(corte["mes_corte"])
-    if args.casos:
-        casos = [c for c in casos if c["id"] in args.casos.split(",")]
-    if args.periodo != "todos":
-        despues = lambda c: date.fromisoformat(c["fecha_reunion"]) > fin_corte
-        casos = [c for c in casos if despues(c) == (args.periodo == "despues")]
-    if not casos:
-        sys.exit("Ningún caso cumple los filtros.")
+def una_llamada(caso, modo, rep, cliente, proveedor, version, fin_corte):
+    """Ejecuta una predicción y devuelve el registro completo (un fallo cuenta como no acierto)."""
+    publico = {k: caso[k] for k in ("id", "banco", "fecha_reunion")}  # sin la respuesta
+    real = caso.get("real")
+    inicio = time.monotonic()
+    try:
+        r = agente.predecir(publico, modo, cliente, proveedor, version)
+        if real is None:
+            acierto = "pendiente"
+        else:
+            acierto = calificar(real, r)
+            if r["decision"] in agente.DECISIONES:
+                r["brier"] = brier(r, real)
+                r["brier_aproximado"] = probabilidades(r)[1]
+    except Exception as e:
+        tipo = "rechazo" if isinstance(e, agente.Rechazo) else "error"
+        r = {**publico, "modo": modo, "version": version, "fallo": tipo, "error": repr(e)}
+        acierto = f"✗ fallo ({tipo})"
+    periodo = "antes del corte" if date.fromisoformat(caso["fecha_reunion"]) <= fin_corte else "después del corte"
+    r.update(segundos=round(time.monotonic() - inicio, 1), real=real, acierto=acierto,
+             periodo=periodo, repeticion=rep)
+    return r
 
-    cliente = agente.crear_cliente(args.proveedor)
-    reps = max(1, args.repeticiones)
-    filas, detalle = [], []
-    for rep in range(1, reps + 1):
-        for modo in modos:
-            for caso in casos:
-                publico = {k: caso[k] for k in ("id", "banco", "fecha_reunion")}  # sin la respuesta
-                real = caso.get("real")
-                etiqueta_rep = f"rep {rep} " if reps > 1 else ""
-                print(f"… {etiqueta_rep}{modo:9s} {caso['id']}", flush=True)
-                inicio = time.monotonic()
-                try:
-                    r = agente.predecir(publico, modo, cliente, args.proveedor, args.version)
-                    pred = fmt_decision(r["decision"], r["cambio_pb"]) + f" (conf. {r['confianza']:.2f})"
-                    if real is None:
-                        acierto = "pendiente"
-                    else:
-                        acierto = calificar(real, r)
-                        if r["decision"] in agente.DECISIONES:
-                            r["brier"] = brier(r, real)
-                            r["brier_aproximado"] = probabilidades(r)[1]
-                    fuentes = fmt_fuentes(r)
-                except Exception as e:  # un fallo cuenta como no acierto y no detiene el resto
-                    tipo = "rechazo" if isinstance(e, agente.Rechazo) else "error"
-                    r = {**publico, "modo": modo, "version": args.version, "fallo": tipo, "error": repr(e)}
-                    pred, acierto, fuentes = f"FALLO ({tipo}): {e}", f"✗ fallo ({tipo})", "—"
-                periodo = "antes del corte" if date.fromisoformat(caso["fecha_reunion"]) <= fin_corte else "después del corte"
-                r.update(segundos=round(time.monotonic() - inicio, 1), real=real, acierto=acierto,
-                         periodo=periodo, repeticion=rep)
-                detalle.append(r)
-                real_txt = fmt_decision(real["decision"], real["cambio_pb"]) if real else "pendiente"
-                filas.append(([str(rep)] if reps > 1 else []) + [caso["id"], periodo, modo, real_txt, pred, acierto, fuentes])
 
+def fila_detalle(r, reps):
+    real = r.get("real")
+    real_txt = fmt_decision(real["decision"], real["cambio_pb"]) if real else "pendiente"
+    if "fallo" in r:
+        pred, fuentes = f"FALLO ({r['fallo']}): {r['error']}", "—"
+    else:
+        pred, fuentes = fmt_decision(r["decision"], r["cambio_pb"]) + f" (conf. {r['confianza']:.2f})", fmt_fuentes(r)
+    return ([str(r["repeticion"])] if reps > 1 else []) + [r["id"], r["periodo"], r["modo"], real_txt, pred, r["acierto"], fuentes]
+
+
+def informe(detalle, casos, modos, reps, pendientes):
+    """Tablas de resultados a partir de los registros (sirve también al regenerar tras reintentar)."""
     cab = (["rep"] if reps > 1 else []) + ["caso", "vs. corte del modelo", "modo", "real", "predicción", "acierto", "fuentes usadas"]
     lineas = ["| " + " | ".join(cab) + " |", "|" + "---|" * len(cab)]
-    lineas += ["| " + " | ".join(str(c).replace("|", "/") for c in f) + " |" for f in filas]
+    lineas += ["| " + " | ".join(str(c).replace("|", "/") for c in fila_detalle(r, reps)) + " |" for r in detalle]
 
-    if not args.pendientes:
+    if not pendientes:
         lineas.append("")
         lineas.append("| modo | casos | predicciones | aciertos de dirección | aciertos exactos | Brier medio (0 = perfecto, 2 = peor) |")
         lineas.append("|---|---|---|---|---|---|")
@@ -190,6 +165,8 @@ def main():
         for modo in modos:
             for caso in casos:
                 rs = [r for r in detalle if r["modo"] == modo and r["id"] == caso["id"]]
+                if not rs:
+                    continue
                 ok = sum(r["acierto"].startswith("✓") for r in rs)
                 preds = [fmt_decision(r["decision"], r["cambio_pb"]) if "decision" in r else "fallo" for r in rs]
                 resumen = ", ".join(f"{x} ×{preds.count(x)}" for x in dict.fromkeys(preds))
@@ -197,22 +174,122 @@ def main():
                 lineas.append(f"| {caso['id']} | {modo} | {ok_txt} | {resumen} |")
 
     lineas += tabla_coste_tiempo(detalle, modos)
-    tabla = "\n".join(lineas)
-    print("\n" + tabla)
+    return "\n".join(lineas)
 
+
+def cabecera(sello, modelo, version, reps, corte, fin_corte, pendientes, fecha_prediccion, nota=""):
+    return (
+        f"# Evaluación {sello} · modelo {modelo} · agente {ETIQUETA_VERSION[version]}"
+        + (f" · {reps} repeticiones" if reps > 1 else "") + "\n\n"
+        + f"Corte de conocimiento del modelo: {corte['mes_corte']} (hasta el {fin_corte}). Fuente: {corte['fuente']}\n\n"
+        + (f"Predicción hecha el {fecha_prediccion}, antes de las reuniones.\n\n" if pendientes else "")
+        + (nota + "\n\n" if nota else "")
+    )
+
+
+def cargar_contexto(proveedor):
+    datos = json.loads((RAIZ / "casos.json").read_text(encoding="utf-8"))
+    modelo = agente.PROVEEDORES[proveedor]
+    corte = datos["cortes_modelo"].get(modelo)
+    if corte is None:
+        sys.exit(f"casos.json no tiene la fecha de corte de {modelo}: añádela en cortes_modelo.")
+    return datos, modelo, corte, ultimo_dia_mes(corte["mes_corte"])
+
+
+def reintentar_fallos(ruta_json):
+    """Repite solo las llamadas fallidas de un archivo de resultados y lo regenera (.json y .md)."""
+    ruta = Path(ruta_json)
+    if not ruta.is_absolute():
+        ruta = RAIZ / ruta
+    detalle = json.loads(ruta.read_text(encoding="utf-8"))
+    partes = ruta.stem.split("-")          # <fecha>-<hora>-<proveedor>-<versión>[-pendientes]
+    pendientes = partes[-1] == "pendientes"
+    version = partes[-2] if pendientes else partes[-1]
+    proveedor = partes[-3] if pendientes else partes[-2]
+    datos, modelo, corte, fin_corte = cargar_contexto(proveedor)
+    por_id = {c["id"]: c for c in datos["casos"]}
+    fallidos = [i for i, r in enumerate(detalle) if "fallo" in r]
+    if not fallidos:
+        print("No hay llamadas fallidas en", ruta.name)
+        return
+    cliente = agente.crear_cliente(proveedor)
+    for n, i in enumerate(fallidos, 1):
+        viejo = detalle[i]
+        print(f"… reintento {n}/{len(fallidos)}: rep {viejo['repeticion']} {viejo['modo']} {viejo['id']}", flush=True)
+        nuevo = una_llamada(por_id[viejo["id"]], viejo["modo"], viejo["repeticion"], cliente, proveedor, version, fin_corte)
+        nuevo["reintento"] = {"fecha": datetime.now().isoformat(timespec="seconds"), "fallo_anterior": viejo.get("error")}
+        detalle[i] = nuevo
+    casos = [por_id[i] for i in dict.fromkeys(r["id"] for r in detalle)]
+    modos = list(dict.fromkeys(r["modo"] for r in detalle))
+    reps = max(r["repeticion"] for r in detalle)
+    quedan = sum("fallo" in r for r in detalle)
+    nota = (f"Se repitieron {len(fallidos)} llamadas fallidas el {date.today()} "
+            f"(quedan {quedan} fallidas). Cada llamada repetida lleva \"reintento\" en el .json.")
+    # La fecha de la predicción es la de la última llamada (original o reintento).
+    fecha_pred = max(f"{ruta.stem[:4]}-{ruta.stem[4:6]}-{ruta.stem[6:8]}",
+                     max((r.get("reintento") or {}).get("fecha", "")[:10] for r in detalle))
+    tabla = informe(detalle, casos, modos, reps, pendientes)
+    print("\n" + tabla)
+    ruta.write_text(json.dumps(detalle, ensure_ascii=False, indent=2), encoding="utf-8")
+    ruta.with_suffix(".md").write_text(
+        cabecera(ruta.stem, modelo, version, reps, corte, fin_corte, pendientes, fecha_pred, nota) + tabla + "\n",
+        encoding="utf-8")
+    print(f"\nActualizado {ruta.name} y {ruta.with_suffix('.md').name}: quedan {quedan} fallidas.")
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")  # la consola de Windows no imprime ✓/✗ en cp1252
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--proveedor", default="claude", choices=sorted(agente.PROVEEDORES))
+    ap.add_argument("--version", default="v1", choices=agente.VERSIONES, help="versión del agente")
+    ap.add_argument("--modos", default=",".join(MODOS))
+    ap.add_argument("--casos", default="", help="ids separados por comas (por defecto, todos)")
+    ap.add_argument("--periodo", default="todos", choices=["todos", "antes", "despues"],
+                    help="solo los casos anteriores o posteriores al corte del modelo elegido")
+    ap.add_argument("--repeticiones", type=int, default=1, help="veces que se repite cada llamada")
+    ap.add_argument("--pendientes", action="store_true",
+                    help="solo los casos aún sin decidir (real: null); sin esta opción se excluyen")
+    ap.add_argument("--reintentar-fallos", metavar="RESULTADOS.json",
+                    help="repite solo las llamadas fallidas de ese archivo y lo regenera")
+    args = ap.parse_args()
+    if args.reintentar_fallos:
+        reintentar_fallos(args.reintentar_fallos)
+        return
+    modos = args.modos.split(",")
+    datos, modelo, corte, fin_corte = cargar_contexto(args.proveedor)
+    casos = [c for c in datos["casos"] if (c.get("real") is None) == args.pendientes]
+    if args.casos:
+        casos = [c for c in casos if c["id"] in args.casos.split(",")]
+    if args.periodo != "todos":
+        despues = lambda c: date.fromisoformat(c["fecha_reunion"]) > fin_corte
+        casos = [c for c in casos if despues(c) == (args.periodo == "despues")]
+    if not casos:
+        sys.exit("Ningún caso cumple los filtros.")
+
+    cliente = agente.crear_cliente(args.proveedor)
+    reps = max(1, args.repeticiones)
+    detalle = []
+    for rep in range(1, reps + 1):
+        for modo in modos:
+            for caso in casos:
+                etiqueta_rep = f"rep {rep} " if reps > 1 else ""
+                print(f"… {etiqueta_rep}{modo:9s} {caso['id']}", flush=True)
+                detalle.append(una_llamada(caso, modo, rep, cliente, args.proveedor, args.version, fin_corte))
+
+    tabla = informe(detalle, casos, modos, reps, args.pendientes)
+    print("\n" + tabla)
     salida = RAIZ / "resultados"
     salida.mkdir(exist_ok=True)
     sello = (datetime.now().strftime("%Y%m%d-%H%M%S") + f"-{args.proveedor}-{args.version}"
              + ("-pendientes" if args.pendientes else ""))
-    cabecera = (
-        f"# Evaluación {sello} · modelo {modelo} · agente {ETIQUETA_VERSION[args.version]}"
-        + (f" · {reps} repeticiones" if reps > 1 else "") + "\n\n"
-        + f"Corte de conocimiento del modelo: {corte['mes_corte']} (hasta el {fin_corte}). Fuente: {corte['fuente']}\n\n"
-        + (f"Predicción hecha el {date.today()}, antes de las reuniones.\n\n" if args.pendientes else "")
-    )
-    (salida / f"{sello}.md").write_text(cabecera + tabla + "\n", encoding="utf-8")
+    (salida / f"{sello}.md").write_text(
+        cabecera(sello, modelo, args.version, reps, corte, fin_corte, args.pendientes, date.today()) + tabla + "\n",
+        encoding="utf-8")
     (salida / f"{sello}.json").write_text(json.dumps(detalle, ensure_ascii=False, indent=2), encoding="utf-8")
+    quedan = sum("fallo" in r for r in detalle)
     print(f"\nGuardado en resultados/{sello}.md y .json")
+    if quedan:
+        print(f"{quedan} llamadas fallaron. Para repetir solo esas: python evaluar.py --reintentar-fallos resultados/{sello}.json")
 
 
 if __name__ == "__main__":
