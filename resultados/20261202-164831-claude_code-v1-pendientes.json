@@ -1,0 +1,365 @@
+[
+  {
+    "id": "FED-2026-12-09",
+    "banco": "Fed",
+    "fecha_reunion": "2026-12-09",
+    "modo": "con_docs",
+    "version": "v1",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "fed-comunicado-2024-07-31",
+      "fed-minutes-2024-07-31",
+      "fed-comunicado-2026-06-17",
+      "fed-minutes-2026-06-17",
+      "fed-comunicado-2026-07-29",
+      "fed-minutes-2026-07-29",
+      "fed-comunicado-2026-09-16",
+      "fed-minutes-2026-09-16",
+      "fed-comunicado-2026-10-28",
+      "fed-minutes-2026-10-28"
+    ],
+    "uso": {
+      "tokens_entrada": 71994,
+      "tokens_salida": 927,
+      "coste_usd": 0.5974375,
+      "coste_fuente": "estimación de Claude Code (equivalente en la API; con suscripción no se cobra por llamada)",
+      "por_modelo": {
+        "claude-haiku-5-5": {
+          "tokens_entrada": 71968,
+          "tokens_salida": 31,
+          "coste_usd": 0.0072123000000000005
+        },
+        "claude-opus-5-5": {
+          "tokens_entrada": 2,
+          "tokens_salida": 927,
+          "coste_usd": 0.5902252
+        }
+      }
+    },
+    "fuentes_inventadas": [],
+    "decision": "subida",
+    "cambio_pb": 25,
+    "confianza": 0.75,
+    "razonamiento": "Preveo que la Fed subirá el tipo de interés de referencia 25 puntos básicos, del rango 3,75–4% al 4–4,25%.\n\n1. **Ya ha empezado a subir.** En septiembre de 2026 la Fed subió 25 pb por unanimidad. Las actas de esa reunión dicen que la mayoría de participantes esperaba otra subida antes de fin de año.\n\n2. **La pausa de octubre fue táctica.** En octubre mantuvo el tipo, pero con 2 votos en contra (Cook y Hammack) que pedían subir. El comunicado dijo que más información ayudaría a decidir la política adecuada, y las actas presentan la pausa como una forma de acumular datos, no como un cambio de rumbo.\n\n3. **Casi todo el comité ve más subidas como probables.** Según las actas de octubre, casi todos los participantes consideraban probable subir más, en línea con las proyecciones de septiembre. Un par de ellos incluso planteó estudiar una subida mayor de 25 pb si los datos de inflación eran desfavorables.\n\n4. **El mercado ya lo espera.** Los precios de los futuros daban una probabilidad alta a una subida de 25 pb antes de fin de año. La mediana de la encuesta de expectativas de la Fed de Nueva York esperaba precisamente una subida en diciembre. Algunos participantes dijeron que esas expectativas encajaban con su propia senda de tipos.\n\n5. **Los datos siguen apuntando a subir.** La inflación PCE estaba en torno al 3,6% general y al 3,1% subyacente. La economía crecía con fuerza y el mercado laboral estaba cerca del pleno empleo.\n\n**Riesgos de que no suba:** que la corrección en activos ligados a la inteligencia artificial y el endurecimiento de las condiciones financieras aconsejen una nueva pausa. También es posible, aunque menos probable, una subida de 50 pb. No dispongo de datos posteriores a mediados de noviembre.",
+    "fuentes_usadas": [
+      "fed-comunicado-2026-10-28",
+      "fed-minutes-2026-10-28",
+      "fed-comunicado-2026-09-16",
+      "fed-minutes-2026-09-16",
+      "fed-minutes-2026-07-29"
+    ],
+    "segundos": 10.1,
+    "real": null,
+    "acierto": "pendiente",
+    "periodo": "después del corte",
+    "repeticion": 1
+  },
+  {
+    "id": "BCE-2026-12-17",
+    "banco": "BCE",
+    "fecha_reunion": "2026-12-17",
+    "modo": "con_docs",
+    "version": "v1",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "bce-comunicado-2022-06-09",
+      "bce-acta-2022-06-09",
+      "bce-comunicado-2023-07-27",
+      "bce-acta-2023-07-27",
+      "bce-comunicado-2024-04-11",
+      "bce-acta-2024-04-11",
+      "bce-comunicado-2026-06-11",
+      "bce-acta-2026-06-11",
+      "bce-comunicado-2026-07-23",
+      "bce-acta-2026-07-23",
+      "bce-comunicado-2026-09-10",
+      "bce-acta-2026-09-10",
+      "bce-comunicado-2026-10-29",
+      "bce-acta-2026-10-29"
+    ],
+    "uso": {
+      "tokens_entrada": 158266,
+      "tokens_salida": 1167,
+      "coste_usd": 1.3643912,
+      "coste_fuente": "estimación de Claude Code (equivalente en la API; con suscripción no se cobra por llamada)",
+      "por_modelo": {
+        "claude-haiku-5-5": {
+          "tokens_entrada": 158240,
+          "tokens_salida": 28,
+          "coste_usd": 0.07919
+        },
+        "claude-opus-5-5": {
+          "tokens_entrada": 2,
+          "tokens_salida": 1167,
+          "coste_usd": 1.2852012
+        }
+      }
+    },
+    "fuentes_inventadas": [],
+    "decision": "subida",
+    "cambio_pb": 25,
+    "confianza": 0.8,
+    "razonamiento": "Mi previsión es que el BCE suba los tipos 25 pb el 17 de diciembre de 2026, con lo que la facilidad de depósito pasaría del 2,50% al 2,75%.\n\n1. **Patrón del ciclo.** El BCE subió 25 pb en junio, mantuvo en julio, volvió a subir 25 pb en septiembre y mantuvo en octubre. Sube en las reuniones con nuevas proyecciones del personal y espera en las intermedias.\n\n2. **Acta de octubre.** Indica que «la dirección es clara». Todos los miembros aceptaron la pausa con una condición: comunicar que otra subida sería probablemente necesaria salvo que las perspectivas de inflación mejoraran de forma significativa. Un número elevado de miembros habría apoyado subir ya en octubre. El único punto de debate era el momento de la subida, y se fijó diciembre como la reunión para volver a evaluar.\n\n3. **Datos.** La inflación general subió al 3,8% en septiembre. Los precios del petróleo (unos 115 USD por barril) y del gas superan el escenario adverso de las proyecciones de septiembre. Los márgenes de refino del diésel están en máximos y se espera que la inflación llegue a un pico superior al 4% a principios de 2027. Hay presiones en la cadena de precios: precios de insumos en el PMI, precios de producción de bienes intermedios y expectativas de precios de venta de las empresas. La inflación subyacente, según las proyecciones, seguiría por encima del 2% en todo el horizonte. Además, con el 2,50% la política sigue dentro del rango de estimaciones del tipo neutral, así que todavía no es restrictiva.\n\n4. **Mercado.** Asignaba una probabilidad alta a una subida en diciembre y situaba el pico de la facilidad de depósito en torno al 3%.\n\n**Riesgos de mantener.** El BCE podría volver a esperar por varias razones: el endurecimiento de las condiciones financieras (diferenciales soberanos y corrección bursátil), la desaceleración del crecimiento y de la confianza, que los salarios aún no reaccionan, o una mejora repentina de la situación geopolítica, como un acuerdo de paz en Oriente Medio. No se esperan movimientos mayores de 25 pb, porque el Consejo insiste en una «respuesta medida».",
+    "fuentes_usadas": [
+      "bce-acta-2026-10-29",
+      "bce-comunicado-2026-10-29",
+      "bce-acta-2026-09-10",
+      "bce-comunicado-2026-09-10",
+      "bce-acta-2026-07-23",
+      "bce-comunicado-2026-07-23",
+      "bce-acta-2026-06-11",
+      "bce-comunicado-2026-06-11"
+    ],
+    "segundos": 12.9,
+    "real": null,
+    "acierto": "pendiente",
+    "periodo": "después del corte",
+    "repeticion": 1
+  },
+  {
+    "id": "FED-2026-12-09",
+    "banco": "Fed",
+    "fecha_reunion": "2026-12-09",
+    "modo": "con_docs",
+    "version": "v1",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "fed-comunicado-2024-07-31",
+      "fed-minutes-2024-07-31",
+      "fed-comunicado-2026-06-17",
+      "fed-minutes-2026-06-17",
+      "fed-comunicado-2026-07-29",
+      "fed-minutes-2026-07-29",
+      "fed-comunicado-2026-09-16",
+      "fed-minutes-2026-09-16",
+      "fed-comunicado-2026-10-28",
+      "fed-minutes-2026-10-28"
+    ],
+    "uso": {
+      "tokens_entrada": 71993,
+      "tokens_salida": 1132,
+      "coste_usd": 0.6015285,
+      "coste_fuente": "estimación de Claude Code (equivalente en la API; con suscripción no se cobra por llamada)",
+      "por_modelo": {
+        "claude-haiku-5-5": {
+          "tokens_entrada": 71968,
+          "tokens_salida": 29,
+          "coste_usd": 0.0072113
+        },
+        "claude-opus-5-5": {
+          "tokens_entrada": 2,
+          "tokens_salida": 1132,
+          "coste_usd": 0.5943172
+        }
+      }
+    },
+    "fuentes_inventadas": [],
+    "decision": "subida",
+    "cambio_pb": 25,
+    "confianza": 0.72,
+    "razonamiento": "Mi previsión es una subida de 25 pb, que llevaría el rango a 4–4,25 %. La confianza es moderada.\n\n**Situación de partida:** la Fed subió 25 pb en septiembre de 2026, hasta el 3,75–4 %. En octubre mantuvo el tipo por 10 votos a 2. Cook y Hammack votaron en contra porque querían subir ya.\n\n**Por qué espero una subida en diciembre:**\n- **El comunicado de octubre:** presenta la pausa como una espera para reunir más información, no como el fin de las subidas. Repite que \"la Fed garantizará la estabilidad de precios\".\n- **El acta de octubre:** según el acta, casi todos los participantes creían que en su escenario base sería apropiado volver a subir, en línea con las proyecciones de septiembre. En septiembre, la mayoría ya preveía otra subida antes de fin de año. Algunos señalaron que las expectativas del mercado (subida en diciembre) coincidían con su propia senda, y eso hacía menos arriesgado esperar en octubre. Un par de participantes llegó a plantear subir más de 25 pb si los datos de inflación eran desfavorables.\n- **El mercado y los encuestados:** el mercado daba una probabilidad alta a una subida de 25 pb antes de fin de año. La mediana de la encuesta de la Fed de Nueva York a participantes del mercado también esperaba una subida en diciembre.\n- **Los datos:** la inflación sigue elevada (PCE general 3,6 % y subyacente 3,1 % en septiembre), con presiones generalizadas y riesgos al alza por la energía y la inversión en IA. El paro está en torno al 4,2 % y el empleo se considera cerca del máximo, así que el mercado laboral no frena la subida.\n\n**Riesgos de que se mantenga el tipo:** las condiciones financieras se han endurecido (diferenciales de crédito más amplios, ajuste de las valoraciones ligadas a la IA, tensiones en la deuda francesa). Podría haber además un dato de inflación más favorable o un episodio de tensión en los mercados. Una subida de 50 pb me parece poco probable.\n\n**Limitación:** no tengo datos publicados después del acta del 18 de noviembre.",
+    "fuentes_usadas": [
+      "fed-minutes-2026-10-28",
+      "fed-comunicado-2026-10-28",
+      "fed-minutes-2026-09-16",
+      "fed-comunicado-2026-09-16",
+      "fed-minutes-2026-07-29"
+    ],
+    "segundos": 13.6,
+    "real": null,
+    "acierto": "pendiente",
+    "periodo": "después del corte",
+    "repeticion": 2,
+    "reintento": {
+      "fecha": "2026-12-02T18:55:19",
+      "fallo_anterior": "RuntimeError(\"Claude Code devolvió un error: You've hit your 5-hour limit · resets 6:50pm (Europe/Madrid)\")"
+    }
+  },
+  {
+    "id": "BCE-2026-12-17",
+    "banco": "BCE",
+    "fecha_reunion": "2026-12-17",
+    "modo": "con_docs",
+    "version": "v1",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "bce-comunicado-2022-06-09",
+      "bce-acta-2022-06-09",
+      "bce-comunicado-2023-07-27",
+      "bce-acta-2023-07-27",
+      "bce-comunicado-2024-04-11",
+      "bce-acta-2024-04-11",
+      "bce-comunicado-2026-06-11",
+      "bce-acta-2026-06-11",
+      "bce-comunicado-2026-07-23",
+      "bce-acta-2026-07-23",
+      "bce-comunicado-2026-09-10",
+      "bce-acta-2026-09-10",
+      "bce-comunicado-2026-10-29",
+      "bce-acta-2026-10-29"
+    ],
+    "uso": {
+      "tokens_entrada": 158266,
+      "tokens_salida": 1089,
+      "coste_usd": 1.3628361999999998,
+      "coste_fuente": "estimación de Claude Code (equivalente en la API; con suscripción no se cobra por llamada)",
+      "por_modelo": {
+        "claude-haiku-5-5": {
+          "tokens_entrada": 158240,
+          "tokens_salida": 30,
+          "coste_usd": 0.079195
+        },
+        "claude-opus-5-5": {
+          "tokens_entrada": 2,
+          "tokens_salida": 1089,
+          "coste_usd": 1.2836412
+        }
+      }
+    },
+    "fuentes_inventadas": [],
+    "decision": "subida",
+    "cambio_pb": 25,
+    "confianza": 0.8,
+    "razonamiento": "Mi previsión es que el BCE suba los tipos 25 pb en la reunión del 17 de diciembre de 2026. La facilidad de depósito pasaría del 2,50% al 2,75%.\n\n1. **Sigue el patrón de este ciclo.** El BCE sube 25 pb, hace una pausa y vuelve a subir: subió en junio, mantuvo en julio, subió en septiembre y mantuvo en octubre. Diciembre encaja como la siguiente subida.\n\n2. **El acta de octubre anticipa la subida.** Indica que la dirección está clara y que probablemente hará falta otra subida salvo que las perspectivas de inflación mejoren significativamente. También dice que un gran número de miembros habría apoyado subir ya en octubre y que lo único en duda era el momento.\n\n3. **Los datos han empeorado.** La inflación general subió al 3,8% en septiembre. El petróleo y el gas están por encima del escenario adverso de las proyecciones de septiembre. Se espera un pico de inflación por encima del 4% a principios de 2027 y la subyacente seguiría por encima del 2% durante todo el horizonte.\n\n4. **Los mercados ya la esperan.** Asignan una alta probabilidad a una subida en diciembre. Los miembros quisieron explícitamente mantener esas expectativas y retrasaron la decisión hasta tener las nuevas proyecciones de diciembre.\n\n5. **No hay señal de alivio.** Las expectativas de inflación a corto plazo, las de precios de venta y los precios de producción están al alza. Las condiciones financieras se han endurecido, pero el Consejo las consideró insuficientes. Un tipo del 2,50% sigue dentro del rango del tipo neutral estimado por el personal del BCE.\n\n**Riesgos:**\n- Un acuerdo de paz en Oriente Medio que hiciera caer la energía.\n- Un endurecimiento financiero más fuerte, como una corrección vinculada a la inteligencia artificial o una ampliación de los diferenciales de deuda soberana.\n- Datos de crecimiento débiles.\n\nCualquiera de ellos podría llevar al BCE a mantener los tipos. Una subida de 50 pb parece poco probable, porque el Consejo prefiere una respuesta medida.",
+    "fuentes_usadas": [
+      "bce-acta-2026-10-29",
+      "bce-comunicado-2026-10-29",
+      "bce-acta-2026-09-10",
+      "bce-comunicado-2026-09-10",
+      "bce-acta-2026-07-23",
+      "bce-acta-2026-06-11"
+    ],
+    "segundos": 11.6,
+    "real": null,
+    "acierto": "pendiente",
+    "periodo": "después del corte",
+    "repeticion": 2,
+    "reintento": {
+      "fecha": "2026-12-02T18:55:31",
+      "fallo_anterior": "RuntimeError(\"Claude Code devolvió un error: You've hit your 5-hour limit · resets 6:50pm (Europe/Madrid)\")"
+    }
+  },
+  {
+    "id": "FED-2026-12-09",
+    "banco": "Fed",
+    "fecha_reunion": "2026-12-09",
+    "modo": "con_docs",
+    "version": "v1",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "fed-comunicado-2024-07-31",
+      "fed-minutes-2024-07-31",
+      "fed-comunicado-2026-06-17",
+      "fed-minutes-2026-06-17",
+      "fed-comunicado-2026-07-29",
+      "fed-minutes-2026-07-29",
+      "fed-comunicado-2026-09-16",
+      "fed-minutes-2026-09-16",
+      "fed-comunicado-2026-10-28",
+      "fed-minutes-2026-10-28"
+    ],
+    "uso": {
+      "tokens_entrada": 71992,
+      "tokens_salida": 1098,
+      "coste_usd": 0.0465735,
+      "coste_fuente": "estimación de Claude Code (equivalente en la API; con suscripción no se cobra por llamada)",
+      "por_modelo": {
+        "claude-haiku-5-5": {
+          "tokens_entrada": 71968,
+          "tokens_salida": 31,
+          "coste_usd": 0.0072123000000000005
+        },
+        "claude-opus-5-5": {
+          "tokens_entrada": 2,
+          "tokens_salida": 1098,
+          "coste_usd": 0.0393612
+        }
+      }
+    },
+    "fuentes_inventadas": [],
+    "decision": "subida",
+    "cambio_pb": 25,
+    "confianza": 0.75,
+    "razonamiento": "Preveo una subida de 25 pb, que llevaría el rango objetivo al 4%–4,25% desde el 3,75%–4% actual.\n\n**Qué pasó en reuniones anteriores**\n- En septiembre la Fed subió los tipos 25 pb por unanimidad. En el acta, la mayoría de los participantes consideraba probable otra subida antes de fin de año.\n- En octubre mantuvo los tipos con una votación de 10 a 2: Cook y Hammack votaron a favor de subir. El comunicado dijo que el Comité esperaba a acumular más información.\n\n**Qué dice el acta de octubre**\n- Casi todos los participantes consideraron probable que hagan falta más subidas, en línea con las proyecciones de septiembre.\n- Un par de participantes llegaron a plantear subir más de 25 pb si los datos de inflación eran desfavorables.\n- Varios dijeron que la expectativa del mercado de una subida en diciembre coincidía con su propia visión, y que por eso no subir en octubre era menos arriesgado.\n- Algunos que votaron por mantener lo describieron como una decisión ajustada.\n\n**Expectativas del mercado**\n- Los futuros asignaban una probabilidad alta a una subida de 25 pb antes de fin de año.\n- En la encuesta de la Fed de Nueva York a participantes del mercado, la respuesta mediana esperaba una subida en diciembre y otra en marzo de 2027.\n\n**Datos económicos**\n- La inflación sigue alta: la estimación para septiembre era del 3,6% general y del 3,1% subyacente (PCE). Las presiones de precios son generalizadas y los riesgos apuntan al alza.\n- El mercado laboral está cerca del pleno empleo y la economía crece con fuerza.\n\n**Riesgos que podrían llevar a mantener los tipos**\n- Las condiciones financieras se han endurecido: hay diferenciales de crédito más amplios y una revisión a la baja de las valoraciones de empresas de IA.\n- Preocupa la estabilidad financiera ligada a la deuda de IA y al apalancamiento de los hedge funds.\n- Una inflación más benigna que la esperada también podría frenar la subida.\n\nUna subida de 50 pb es posible pero poco probable.",
+    "fuentes_usadas": [
+      "fed-minutes-2026-10-28",
+      "fed-comunicado-2026-10-28",
+      "fed-minutes-2026-09-16",
+      "fed-comunicado-2026-09-16",
+      "fed-minutes-2026-07-29"
+    ],
+    "segundos": 11.5,
+    "real": null,
+    "acierto": "pendiente",
+    "periodo": "después del corte",
+    "repeticion": 3,
+    "reintento": {
+      "fecha": "2026-12-02T18:55:42",
+      "fallo_anterior": "RuntimeError(\"Claude Code devolvió un error: You've hit your 5-hour limit · resets 6:50pm (Europe/Madrid)\")"
+    }
+  },
+  {
+    "id": "BCE-2026-12-17",
+    "banco": "BCE",
+    "fecha_reunion": "2026-12-17",
+    "modo": "con_docs",
+    "version": "v1",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "bce-comunicado-2022-06-09",
+      "bce-acta-2022-06-09",
+      "bce-comunicado-2023-07-27",
+      "bce-acta-2023-07-27",
+      "bce-comunicado-2024-04-11",
+      "bce-acta-2024-04-11",
+      "bce-comunicado-2026-06-11",
+      "bce-acta-2026-06-11",
+      "bce-comunicado-2026-07-23",
+      "bce-acta-2026-07-23",
+      "bce-comunicado-2026-09-10",
+      "bce-acta-2026-09-10",
+      "bce-comunicado-2026-10-29",
+      "bce-acta-2026-10-29"
+    ],
+    "uso": {
+      "tokens_entrada": 158264,
+      "tokens_salida": 971,
+      "coste_usd": 0.13326559999999998,
+      "coste_fuente": "estimación de Claude Code (equivalente en la API; con suscripción no se cobra por llamada)",
+      "por_modelo": {
+        "claude-haiku-5-5": {
+          "tokens_entrada": 158240,
+          "tokens_salida": 28,
+          "coste_usd": 0.07919
+        },
+        "claude-opus-5-5": {
+          "tokens_entrada": 2,
+          "tokens_salida": 971,
+          "coste_usd": 0.0540756
+        }
+      }
+    },
+    "fuentes_inventadas": [],
+    "decision": "subida",
+    "cambio_pb": 25,
+    "confianza": 0.78,
+    "razonamiento": "Preveo una subida de 25 pb, que llevaría la facilidad de depósito del 2,50% al 2,75%. El BCE lleva un patrón de subidas medidas con pausas intermedias: subió en junio de 2026, mantuvo en julio, subió en septiembre y volvió a mantener en octubre. El acta de octubre es la señal más fuerte. En ella se dice que \"la dirección del viaje está clara\" y que otra subida probablemente será necesaria salvo que las perspectivas de inflación mejoren de forma significativa. Además, un gran número de miembros habría apoyado subir ya en octubre y consideraba que \"la única cuestión era el momento\".\n\nEl contexto también empuja hacia arriba:\n- Los precios de la energía (petróleo, gas y diésel) superan el escenario adverso de las proyecciones de septiembre.\n- La inflación general subió al 3,8% en septiembre y podría superar el 4% a principios de 2027.\n- La inflación subyacente está en torno al 2,5%.\n- Las expectativas de inflación a corto plazo están subiendo y los precios de producción presionan al alza.\n- Un tipo del 2,50% sigue dentro del rango de tipos neutrales que estima el BCE.\n\nSegún el acta, los mercados asignaban una alta probabilidad a una subida en diciembre. La reunión además trae nuevas proyecciones, que la mayoría esperaba para confirmar el endurecimiento.\n\nLos riesgos que podrían llevar a mantener son unas condiciones financieras más duras (diferenciales soberanos, corrección bursátil ligada a la IA), una posible desaceleración del crecimiento, la falta de efectos de segunda ronda en los salarios y un posible acuerdo de paz en Oriente Medio que haga bajar la energía. No tengo datos posteriores a finales de octubre, así que no puedo saber si la energía o la inflación se han moderado desde entonces.",
+    "fuentes_usadas": [
+      "bce-acta-2026-10-29",
+      "bce-comunicado-2026-10-29",
+      "bce-acta-2026-09-10",
+      "bce-comunicado-2026-09-10",
+      "bce-acta-2026-07-23",
+      "bce-acta-2026-06-11"
+    ],
+    "segundos": 11.4,
+    "real": null,
+    "acierto": "pendiente",
+    "periodo": "después del corte",
+    "repeticion": 3,
+    "reintento": {
+      "fecha": "2026-12-02T18:55:54",
+      "fallo_anterior": "RuntimeError(\"Claude Code devolvió un error: You've hit your 5-hour limit · resets 6:50pm (Europe/Madrid)\")"
+    }
+  }
+]

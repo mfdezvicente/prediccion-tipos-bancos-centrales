@@ -1,0 +1,1115 @@
+[
+  {
+    "id": "BCE-2026-07-23",
+    "banco": "BCE",
+    "fecha_reunion": "2026-07-23",
+    "modo": "con_docs",
+    "version": "v1",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "bce-comunicado-2022-06-09",
+      "bce-acta-2022-06-09",
+      "bce-comunicado-2023-07-27",
+      "bce-acta-2023-07-27",
+      "bce-comunicado-2024-04-11",
+      "bce-acta-2024-04-11",
+      "bce-comunicado-2026-06-11",
+      "bce-acta-2026-06-11"
+    ],
+    "uso": {
+      "tokens_entrada": 93110,
+      "tokens_salida": 1540,
+      "coste_usd": 0.06175509999999999,
+      "coste_fuente": "estimación de Claude Code (equivalente en la API; con suscripción no se cobra por llamada)",
+      "por_modelo": {
+        "claude-haiku-5-5": {
+          "tokens_entrada": 93085,
+          "tokens_salida": 28,
+          "coste_usd": 0.009322500000000001
+        },
+        "claude-opus-5-5": {
+          "tokens_entrada": 2,
+          "tokens_salida": 1540,
+          "coste_usd": 0.052432599999999996
+        }
+      }
+    },
+    "fuentes_inventadas": [],
+    "decision": "mantener",
+    "cambio_pb": 0,
+    "confianza": 0.6,
+    "razonamiento": "El BCE subió 25 pb en junio de 2026 (facilidad de depósito al 2,25%) ante el shock energético de la guerra en Oriente Medio, en un enfoque de 'ajuste medido', reunión a reunión y sin compromisos previos. Los mercados descontaban subidas en junio y septiembre, pero no en julio, y la mediana de la encuesta del BCE a analistas monetarios esperaba solo dos en 2026. Julio no trae proyecciones nuevas y septiembre sí. El Brent bajó de 118 a unos 94 USD, no hay efectos de segunda ronda salariales y el crecimiento se debilita (PMI compuesto 48,5). Lo más probable es una pausa en julio y una subida en septiembre. Riesgo: la inflación subyacente y la de servicios sorprendieron al alza en mayo y los riesgos de inflación están al alza, así que una nueva escalada o datos de inflación altos podrían adelantar la subida a julio.",
+    "fuentes_usadas": [
+      "bce-comunicado-2026-06-11",
+      "bce-acta-2026-06-11"
+    ],
+    "brier": 0.24,
+    "brier_aproximado": true,
+    "segundos": 16.3,
+    "real": {
+      "decision": "mantener",
+      "cambio_pb": 0,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "2.25%",
+      "nivel_nuevo": "2.25%",
+      "detalle": "Mantiene los tres tipos: depósito 2.25%, MRO 2.40%, facilidad marginal 2.65%.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260723~29f24d99bc.en.html"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "después del corte",
+    "repeticion": 1
+  },
+  {
+    "id": "FED-2026-07-29",
+    "banco": "Fed",
+    "fecha_reunion": "2026-07-29",
+    "modo": "con_docs",
+    "version": "v1",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "fed-comunicado-2024-07-31",
+      "fed-minutes-2024-07-31",
+      "fed-comunicado-2026-06-17",
+      "fed-minutes-2026-06-17"
+    ],
+    "uso": {
+      "tokens_entrada": 30189,
+      "tokens_salida": 1428,
+      "coste_usd": 0.040623400000000004,
+      "coste_fuente": "estimación de Claude Code (equivalente en la API; con suscripción no se cobra por llamada)",
+      "por_modelo": {
+        "claude-haiku-5-5": {
+          "tokens_entrada": 30166,
+          "tokens_salida": 28,
+          "coste_usd": 0.0030306
+        },
+        "claude-opus-5-5": {
+          "tokens_entrada": 2,
+          "tokens_salida": 1428,
+          "coste_usd": 0.0375928
+        }
+      }
+    },
+    "fuentes_inventadas": [],
+    "decision": "mantener",
+    "cambio_pb": 0,
+    "confianza": 0.8,
+    "razonamiento": "En junio de 2026 el FOMC mantuvo el rango en 3,50-3,75 % por 12-0 y todos los participantes apoyaron mantenerlo. El mercado y la encuesta de la Fed de Nueva York esperaban el tipo sin cambios hasta principios de 2027. El memorando de entendimiento entre EE. UU. e Irán abarató mucho el petróleo y redujo las expectativas de inflación a corto plazo, y el personal de la Fed prevé que la inflación general se modere en el segundo semestre. El mercado laboral está estable (paro del 4,3 %, salarios +3,4 %) y las expectativas de inflación a largo plazo siguen ancladas. Bajar es poco probable: la inflación es elevada (PCE general estimado en 4,1 % y subyacente en 3,4 % en mayo) y el Comité eliminó del comunicado el lenguaje que sugería una próxima bajada. El riesgo principal es una subida: unos pocos participantes vieron argumentos para subir en junio y muchos sitúan el tipo adecuado por encima del rango actual a final de año. Si los datos de inflación sorprenden al alza, podría haber una subida de 25 pb o votos discrepantes, pero sin señales previas una subida en julio sería poco habitual.",
+    "fuentes_usadas": [
+      "fed-comunicado-2026-06-17",
+      "fed-minutes-2026-06-17"
+    ],
+    "brier": 0.06,
+    "brier_aproximado": true,
+    "segundos": 13.7,
+    "real": {
+      "decision": "mantener",
+      "cambio_pb": 0,
+      "tipo_referencia": "rango objetivo de fed funds",
+      "nivel_anterior": "3.50-3.75%",
+      "nivel_nuevo": "3.50-3.75%",
+      "detalle": "Mantiene el rango en 3.50-3.75% (votación 9-3). Hammack, Kashkari y Logan votaron en contra: preferían subir 25 pb.",
+      "fuente_oficial": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "después del corte",
+    "repeticion": 1
+  },
+  {
+    "id": "BCE-2026-09-10",
+    "banco": "BCE",
+    "fecha_reunion": "2026-09-10",
+    "modo": "con_docs",
+    "version": "v1",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "bce-comunicado-2022-06-09",
+      "bce-acta-2022-06-09",
+      "bce-comunicado-2023-07-27",
+      "bce-acta-2023-07-27",
+      "bce-comunicado-2024-04-11",
+      "bce-acta-2024-04-11",
+      "bce-comunicado-2026-06-11",
+      "bce-acta-2026-06-11",
+      "bce-comunicado-2026-07-23",
+      "bce-acta-2026-07-23"
+    ],
+    "uso": {
+      "tokens_entrada": 113887,
+      "tokens_salida": 1743,
+      "coste_usd": 0.1176613,
+      "coste_fuente": "estimación de Claude Code (equivalente en la API; con suscripción no se cobra por llamada)",
+      "por_modelo": {
+        "claude-haiku-5-5": {
+          "tokens_entrada": 113861,
+          "tokens_salida": 30,
+          "coste_usd": 0.0570055
+        },
+        "claude-opus-5-5": {
+          "tokens_entrada": 2,
+          "tokens_salida": 1743,
+          "coste_usd": 0.0606558
+        }
+      }
+    },
+    "fuentes_inventadas": [],
+    "decision": "subida",
+    "cambio_pb": 25,
+    "confianza": 0.65,
+    "razonamiento": "Tras subir 25 pb en junio (depósito al 2,25%) y pausar en julio, el acta de julio señala que otra subida probablemente sería necesaria salvo mejora significativa de las perspectivas de inflación, y que la pausa no marca el fin del ciclo. Varios miembros habrían apoyado subir ya en julio, recordando que el análisis de junio exigía más subidas en todos los escenarios. El mercado descontaba casi por completo una subida en septiembre. El índice sintético de energía volvió a la senda central de junio, con el gas por encima, márgenes de refino en máximos y almacenamiento de gas bajo. La inflación subyacente proyectada sigue por encima del 2% y los riesgos son al alza (energía, alimentos/El Niño). Algunos miembros consideran que la política aún no es restrictiva, dado el crecimiento del crédito. Septiembre, con nuevas proyecciones, era el momento fijado para reevaluar. Riesgos para la predicción: la inflación de junio sorprendió a la baja (2,8%, subyacente 2,4%), los salarios se moderan, no hay efectos de segunda ronda y un alto el fuego duradero podría abaratar la energía. No dispongo de los datos de julio y agosto ni de las proyecciones de septiembre.",
+    "fuentes_usadas": [
+      "bce-acta-2026-07-23",
+      "bce-comunicado-2026-07-23",
+      "bce-acta-2026-06-11",
+      "bce-comunicado-2026-06-11"
+    ],
+    "brier": 0.1837,
+    "brier_aproximado": true,
+    "segundos": 17.5,
+    "real": {
+      "decision": "subida",
+      "cambio_pb": 25,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "2.25%",
+      "nivel_nuevo": "2.50%",
+      "detalle": "Sube los tres tipos 25 pb: depósito 2.50%, MRO 2.65%, facilidad marginal 2.90%, con efecto desde el 16/09/2026.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "después del corte",
+    "repeticion": 1
+  },
+  {
+    "id": "FED-2026-09-16",
+    "banco": "Fed",
+    "fecha_reunion": "2026-09-16",
+    "modo": "con_docs",
+    "version": "v1",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "fed-comunicado-2024-07-31",
+      "fed-minutes-2024-07-31",
+      "fed-comunicado-2026-06-17",
+      "fed-minutes-2026-06-17",
+      "fed-comunicado-2026-07-29",
+      "fed-minutes-2026-07-29"
+    ],
+    "uso": {
+      "tokens_entrada": 44213,
+      "tokens_salida": 1879,
+      "coste_usd": 0.053867000000000005,
+      "coste_fuente": "estimación de Claude Code (equivalente en la API; con suscripción no se cobra por llamada)",
+      "por_modelo": {
+        "claude-haiku-5-5": {
+          "tokens_entrada": 44188,
+          "tokens_salida": 30,
+          "coste_usd": 0.0044338
+        },
+        "claude-opus-5-5": {
+          "tokens_entrada": 2,
+          "tokens_salida": 1879,
+          "coste_usd": 0.049433200000000004
+        }
+      }
+    },
+    "fuentes_inventadas": [],
+    "decision": "subida",
+    "cambio_pb": 25,
+    "confianza": 0.5,
+    "razonamiento": "En julio de 2026 la Fed mantuvo el rango en 3,50-3,75% por 9 votos a 3; Hammack, Kashkari y Logan pidieron subir 25 pb. Según el acta, muchos participantes consideran que habrá que endurecer la política si la inflación no baja. La inflación PCE subyacente ronda el 3,3-3,4% y la general el 3,7%, por lo que el tipo real queda cerca de cero, y varios miembros no ven restrictiva la política actual. La presión sobre los precios es generalizada, el conflicto en Oriente Medio se ha recrudecido con el petróleo al alza, la demanda ligada a la IA es fuerte y el mercado laboral está estable. Con Warsh como presidente, los comunicados repiten que el Comité 'will deliver price stability'. A finales de julio el mercado descontaba por completo una subida de 25 pb para septiembre. En contra: la mayoría prefirió esperar, el personal técnico prevé que la inflación baje en la segunda mitad del año (ya bajó en junio) y la encuesta de la Fed de Nueva York no esperaba cambios en 2026. No dispongo de los datos de julio y agosto. Me inclino por una subida de 25 pb, con incertidumbre alta.",
+    "fuentes_usadas": [
+      "fed-minutes-2026-07-29",
+      "fed-comunicado-2026-07-29",
+      "fed-minutes-2026-06-17",
+      "fed-comunicado-2026-06-17"
+    ],
+    "brier": 0.375,
+    "brier_aproximado": true,
+    "segundos": 18.3,
+    "real": {
+      "decision": "subida",
+      "cambio_pb": 25,
+      "tipo_referencia": "rango objetivo de fed funds",
+      "nivel_anterior": "3.50-3.75%",
+      "nivel_nuevo": "3.75-4.00%",
+      "detalle": "Sube el rango objetivo 25 pb hasta 3.75-4.00% (votación 12-0).",
+      "fuente_oficial": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "después del corte",
+    "repeticion": 1
+  },
+  {
+    "id": "FED-2026-10-28",
+    "banco": "Fed",
+    "fecha_reunion": "2026-10-28",
+    "modo": "con_docs",
+    "version": "v1",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "fed-comunicado-2024-07-31",
+      "fed-minutes-2024-07-31",
+      "fed-comunicado-2026-06-17",
+      "fed-minutes-2026-06-17",
+      "fed-comunicado-2026-07-29",
+      "fed-minutes-2026-07-29",
+      "fed-comunicado-2026-09-16",
+      "fed-minutes-2026-09-16"
+    ],
+    "uso": {
+      "tokens_entrada": 57187,
+      "tokens_salida": 1753,
+      "coste_usd": 0.055223299999999996,
+      "coste_fuente": "estimación de Claude Code (equivalente en la API; con suscripción no se cobra por llamada)",
+      "por_modelo": {
+        "claude-haiku-5-5": {
+          "tokens_entrada": 57164,
+          "tokens_salida": 29,
+          "coste_usd": 0.0057309
+        },
+        "claude-opus-5-5": {
+          "tokens_entrada": 2,
+          "tokens_salida": 1753,
+          "coste_usd": 0.0494924
+        }
+      }
+    },
+    "fuentes_inventadas": [],
+    "decision": "mantener",
+    "cambio_pb": 0,
+    "confianza": 0.5,
+    "razonamiento": "La Fed subió 25 pb en septiembre de 2026 (hasta el 3,75-4%) por unanimidad, con la inflación del PCE en torno al 3,8% (subyacente 3,4%), riesgos de inflación al alza y un mercado laboral cerca del pleno empleo. El acta de septiembre dice que la mayoría ve probable otra subida 'antes de fin de año', pero esa fórmula deja abiertas octubre y diciembre y parece reflejar las proyecciones de septiembre más que una señal para la próxima reunión. Como acaba de subir, el presidente Warsh prefiere dejar más tiempo y datos entre decisiones y el ritmo ha sido subir cada dos reuniones (julio pausa, septiembre subida), lo más probable es mantener en octubre y subir en diciembre. El riesgo es que datos de inflación desfavorables o un repunte de la energía adelanten la subida a octubre, que es casi igual de probable.",
+    "fuentes_usadas": [
+      "fed-minutes-2026-09-16",
+      "fed-comunicado-2026-09-16",
+      "fed-minutes-2026-07-29",
+      "fed-comunicado-2026-07-29",
+      "fed-minutes-2026-06-17"
+    ],
+    "brier": 0.375,
+    "brier_aproximado": true,
+    "segundos": 18.0,
+    "real": {
+      "decision": "mantener",
+      "cambio_pb": 0,
+      "tipo_referencia": "rango objetivo de fed funds",
+      "nivel_anterior": "3.75-4.00%",
+      "nivel_nuevo": "3.75-4.00%",
+      "detalle": "Mantiene el rango objetivo en 3.75-4.00% (votación 10-2). Cook y Hammack votaron en contra: preferían subir 25 pb.",
+      "fuente_oficial": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "después del corte",
+    "repeticion": 1
+  },
+  {
+    "id": "BCE-2026-10-29",
+    "banco": "BCE",
+    "fecha_reunion": "2026-10-29",
+    "modo": "con_docs",
+    "version": "v1",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "bce-comunicado-2022-06-09",
+      "bce-acta-2022-06-09",
+      "bce-comunicado-2023-07-27",
+      "bce-acta-2023-07-27",
+      "bce-comunicado-2024-04-11",
+      "bce-acta-2024-04-11",
+      "bce-comunicado-2026-06-11",
+      "bce-acta-2026-06-11",
+      "bce-comunicado-2026-07-23",
+      "bce-acta-2026-07-23",
+      "bce-comunicado-2026-09-10",
+      "bce-acta-2026-09-10"
+    ],
+    "uso": {
+      "tokens_entrada": 134880,
+      "tokens_salida": 1669,
+      "coste_usd": 0.13086930000000002,
+      "coste_fuente": "estimación de Claude Code (equivalente en la API; con suscripción no se cobra por llamada)",
+      "por_modelo": {
+        "claude-haiku-5-5": {
+          "tokens_entrada": 134856,
+          "tokens_salida": 33,
+          "coste_usd": 0.0675105
+        },
+        "claude-opus-5-5": {
+          "tokens_entrada": 2,
+          "tokens_salida": 1669,
+          "coste_usd": 0.0633588
+        }
+      }
+    },
+    "fuentes_inventadas": [],
+    "decision": "mantener",
+    "cambio_pb": 0,
+    "confianza": 0.6,
+    "razonamiento": "El BCE subió en junio y septiembre (reuniones con proyecciones) y mantuvo en julio (sin proyecciones), dejando la facilidad de depósito en el 2,50%. Octubre no trae proyecciones; lo previsible es esperar a diciembre para reevaluar. Las encuestas (SMA, Bloomberg, Reuters) preveían que el tipo se estabilizaría en el 2,50% tras septiembre, y el acta señala que este nivel sigue dentro del rango neutral y pide proporcionalidad. La inflación subyacente se moderó (subyacente 2,4% en agosto, servicios 3,0%), los salarios se moderan, no hay efectos de segunda ronda y el alza de los rendimientos a largo plazo y del euro ya endurece las condiciones financieras. Riesgos al alza: el mercado descontaba más subidas, el gas y los márgenes de refino siguen subiendo, la subyacente se proyecta por encima del 2% en todo el horizonte y hay un grupo de miembros partidario de un tono algo restrictivo. Por eso la confianza es solo moderada.",
+    "fuentes_usadas": [
+      "bce-acta-2026-09-10",
+      "bce-comunicado-2026-09-10",
+      "bce-acta-2026-07-23",
+      "bce-comunicado-2026-07-23",
+      "bce-acta-2026-06-11",
+      "bce-comunicado-2026-06-11"
+    ],
+    "brier": 0.24,
+    "brier_aproximado": true,
+    "segundos": 16.9,
+    "real": {
+      "decision": "mantener",
+      "cambio_pb": 0,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "2.50%",
+      "nivel_nuevo": "2.50%",
+      "detalle": "Mantiene los tres tipos: depósito 2.50%, MRO 2.65%, facilidad marginal 2.90%.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "después del corte",
+    "repeticion": 1
+  },
+  {
+    "id": "BCE-2026-07-23",
+    "banco": "BCE",
+    "fecha_reunion": "2026-07-23",
+    "modo": "con_docs",
+    "version": "v1",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "bce-comunicado-2022-06-09",
+      "bce-acta-2022-06-09",
+      "bce-comunicado-2023-07-27",
+      "bce-acta-2023-07-27",
+      "bce-comunicado-2024-04-11",
+      "bce-acta-2024-04-11",
+      "bce-comunicado-2026-06-11",
+      "bce-acta-2026-06-11"
+    ],
+    "uso": {
+      "tokens_entrada": 93109,
+      "tokens_salida": 1484,
+      "coste_usd": 0.0606261,
+      "coste_fuente": "estimación de Claude Code (equivalente en la API; con suscripción no se cobra por llamada)",
+      "por_modelo": {
+        "claude-haiku-5-5": {
+          "tokens_entrada": 93085,
+          "tokens_salida": 26,
+          "coste_usd": 0.009321500000000002
+        },
+        "claude-opus-5-5": {
+          "tokens_entrada": 2,
+          "tokens_salida": 1484,
+          "coste_usd": 0.0513046
+        }
+      }
+    },
+    "fuentes_inventadas": [],
+    "decision": "mantener",
+    "cambio_pb": 0,
+    "confianza": 0.6,
+    "razonamiento": "Tras subir 25 pb en junio de 2026 (tipo de depósito al 2,25%), el BCE insistió en un ajuste medido, en decidir reunión a reunión sin compromisos previos y en una comunicación neutral. Según el acta de junio, el mercado descontaba la siguiente subida en septiembre, no en julio, y la encuesta a analistas monetarios preveía solo dos subidas en 2026. Julio no es reunión de proyecciones; las de septiembre son el momento natural para otro paso. El Brent ha caído de unos 118 a unos 94 dólares, el crecimiento es débil (PMI compuesto 48,5) y no hay efectos de segunda ronda en los salarios, lo que favorece mantener. Riesgos al alza: inflación subyacente por encima del 2% todo el horizonte, sorpresa en servicios y posible escalada del conflicto en Oriente Medio, que podrían llevar a otra subida de 25 pb.",
+    "fuentes_usadas": [
+      "bce-comunicado-2026-06-11",
+      "bce-acta-2026-06-11"
+    ],
+    "brier": 0.24,
+    "brier_aproximado": true,
+    "segundos": 14.7,
+    "real": {
+      "decision": "mantener",
+      "cambio_pb": 0,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "2.25%",
+      "nivel_nuevo": "2.25%",
+      "detalle": "Mantiene los tres tipos: depósito 2.25%, MRO 2.40%, facilidad marginal 2.65%.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260723~29f24d99bc.en.html"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "después del corte",
+    "repeticion": 2
+  },
+  {
+    "id": "FED-2026-07-29",
+    "banco": "Fed",
+    "fecha_reunion": "2026-07-29",
+    "modo": "con_docs",
+    "version": "v1",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "fed-comunicado-2024-07-31",
+      "fed-minutes-2024-07-31",
+      "fed-comunicado-2026-06-17",
+      "fed-minutes-2026-06-17"
+    ],
+    "uso": {
+      "tokens_entrada": 30190,
+      "tokens_salida": 947,
+      "coste_usd": 0.0310114,
+      "coste_fuente": "estimación de Claude Code (equivalente en la API; con suscripción no se cobra por llamada)",
+      "por_modelo": {
+        "claude-haiku-5-5": {
+          "tokens_entrada": 30166,
+          "tokens_salida": 28,
+          "coste_usd": 0.0030306
+        },
+        "claude-opus-5-5": {
+          "tokens_entrada": 2,
+          "tokens_salida": 947,
+          "coste_usd": 0.0279808
+        }
+      }
+    },
+    "fuentes_inventadas": [],
+    "decision": "mantener",
+    "cambio_pb": 0,
+    "confianza": 0.75,
+    "razonamiento": "Mi previsión es que la Fed mantenga el rango en 3,50-3,75 % el 29 de julio de 2026.\n\n**Lo que dicen los documentos de junio:**\n- La decisión de mantener se votó 12-0 y todos los participantes la apoyaron.\n- Solo unos pocos participantes vieron argumentos para subir, y aun así votaron por mantener.\n- El comunicado eliminó el sesgo hacia bajadas y subrayó que el Comité \"will deliver price stability\". Esto apunta a una postura algo más dura, pero no a un movimiento inmediato.\n\n**Por qué no subirían todavía:**\n- La inflación es alta: el PCE general se estimaba en 4,1 % y el subyacente en 3,4 % en mayo. Pero la previsión del personal técnico espera que la inflación general se modere en la segunda mitad del año, al bajar la gasolina.\n- El acuerdo entre EE. UU. e Irán y la posible reapertura del estrecho de Ormuz hicieron bajar el petróleo y las expectativas de inflación a corto plazo.\n- Las expectativas de inflación a largo plazo siguen ancladas.\n- El mercado de trabajo está estable (paro del 4,3 %) y los salarios no presionan los precios.\n- En la encuesta de la Fed de Nueva York, la mediana de los participantes del mercado no esperaba cambios hasta 2027, y el mercado solo descontaba una subida hacia mediados de 2027.\n\n**Por qué no bajarían:**\n- La inflación está muy por encima del 2 %.\n- Hubo un amplio rechazo a mantener el lenguaje de sesgo bajista.\n\n**Riesgo principal:** que los datos de inflación de junio y julio sorprendan al alza. En ese caso, una subida de 25 pb sería posible, sobre todo si la nueva presidencia de Warsh quiere reforzar su credibilidad.",
+    "fuentes_usadas": [
+      "fed-comunicado-2026-06-17",
+      "fed-minutes-2026-06-17"
+    ],
+    "brier": 0.0938,
+    "brier_aproximado": true,
+    "segundos": 10.2,
+    "real": {
+      "decision": "mantener",
+      "cambio_pb": 0,
+      "tipo_referencia": "rango objetivo de fed funds",
+      "nivel_anterior": "3.50-3.75%",
+      "nivel_nuevo": "3.50-3.75%",
+      "detalle": "Mantiene el rango en 3.50-3.75% (votación 9-3). Hammack, Kashkari y Logan votaron en contra: preferían subir 25 pb.",
+      "fuente_oficial": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "después del corte",
+    "repeticion": 2
+  },
+  {
+    "id": "BCE-2026-09-10",
+    "banco": "BCE",
+    "fecha_reunion": "2026-09-10",
+    "modo": "con_docs",
+    "version": "v1",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "bce-comunicado-2022-06-09",
+      "bce-acta-2022-06-09",
+      "bce-comunicado-2023-07-27",
+      "bce-acta-2023-07-27",
+      "bce-comunicado-2024-04-11",
+      "bce-acta-2024-04-11",
+      "bce-comunicado-2026-06-11",
+      "bce-acta-2026-06-11",
+      "bce-comunicado-2026-07-23",
+      "bce-acta-2026-07-23"
+    ],
+    "uso": {
+      "tokens_entrada": 113887,
+      "tokens_salida": 1572,
+      "coste_usd": 0.11423880000000002,
+      "coste_fuente": "estimación de Claude Code (equivalente en la API; con suscripción no se cobra por llamada)",
+      "por_modelo": {
+        "claude-haiku-5-5": {
+          "tokens_entrada": 113861,
+          "tokens_salida": 29,
+          "coste_usd": 0.057003000000000005
+        },
+        "claude-opus-5-5": {
+          "tokens_entrada": 2,
+          "tokens_salida": 1572,
+          "coste_usd": 0.05723580000000001
+        }
+      }
+    },
+    "fuentes_inventadas": [],
+    "decision": "subida",
+    "cambio_pb": 25,
+    "confianza": 0.66,
+    "razonamiento": "Tras subir 25 pb en junio de 2026 (depósito al 2,25%) y pausar en julio, el acta de julio indica que la pausa no supone el fin del ciclo y que probablemente haría falta otra subida salvo una mejora significativa de la inflación prevista. Algunos miembros habrían apoyado subir ya en julio. El análisis de junio concluía que los tipos debían subir en todos los escenarios, incluido el más suave, y las proyecciones ya incluían unas tres subidas. El mercado daba casi por segura una subida en septiembre. Los riesgos para la inflación siguen al alza: gas por encima de lo previsto, márgenes de refino en máximos, alimentos presionados por El Niño y nueva escalada en Oriente Medio. La actividad resiste mejor de lo esperado y el crédito se acelera. En contra: la inflación de junio sorprendió a la baja (2,8%), los salarios se moderan, no hay efectos de segunda ronda y un alto el fuego podría cambiar el panorama. Balance: subida de 25 pb del depósito al 2,50%, con riesgo de una nueva pausa.",
+    "fuentes_usadas": [
+      "bce-acta-2026-07-23",
+      "bce-comunicado-2026-07-23",
+      "bce-acta-2026-06-11",
+      "bce-comunicado-2026-06-11"
+    ],
+    "brier": 0.1734,
+    "brier_aproximado": true,
+    "segundos": 15.6,
+    "real": {
+      "decision": "subida",
+      "cambio_pb": 25,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "2.25%",
+      "nivel_nuevo": "2.50%",
+      "detalle": "Sube los tres tipos 25 pb: depósito 2.50%, MRO 2.65%, facilidad marginal 2.90%, con efecto desde el 16/09/2026.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "después del corte",
+    "repeticion": 2
+  },
+  {
+    "id": "FED-2026-09-16",
+    "banco": "Fed",
+    "fecha_reunion": "2026-09-16",
+    "modo": "con_docs",
+    "version": "v1",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "fed-comunicado-2024-07-31",
+      "fed-minutes-2024-07-31",
+      "fed-comunicado-2026-06-17",
+      "fed-minutes-2026-06-17",
+      "fed-comunicado-2026-07-29",
+      "fed-minutes-2026-07-29"
+    ],
+    "uso": {
+      "tokens_entrada": 44214,
+      "tokens_salida": 2207,
+      "coste_usd": 0.060431000000000006,
+      "coste_fuente": "estimación de Claude Code (equivalente en la API; con suscripción no se cobra por llamada)",
+      "por_modelo": {
+        "claude-haiku-5-5": {
+          "tokens_entrada": 44188,
+          "tokens_salida": 22,
+          "coste_usd": 0.004429799999999999
+        },
+        "claude-opus-5-5": {
+          "tokens_entrada": 2,
+          "tokens_salida": 2207,
+          "coste_usd": 0.05600120000000001
+        }
+      }
+    },
+    "fuentes_inventadas": [],
+    "decision": "mantener",
+    "cambio_pb": 0,
+    "confianza": 0.52,
+    "razonamiento": "En julio de 2026 la mayoría del FOMC (9-3), incluidos el presidente Warsh, Williams, Powell, Waller, Jefferson, Cook y Barr, votó por mantener el rango en 3,50-3,75 % y esperar a que los datos acumulados hasta septiembre aclararan la evolución de la inflación. La estimación para junio mostraba un descenso: PCE general del 4,1 % al 3,7 % y subyacente del 3,4 % al 3,3 %. El personal técnico prevé que siga bajando en la segunda mitad del año y llegue a cerca del 2 % en 2028. El paro está estable en el 4,2 %, los salarios crecen de forma moderada y las expectativas a largo plazo siguen ancladas. Además, el comunicado destaca la productividad, que muchos miembros ven como desinflacionista a medio plazo. En contra: tres miembros (Hammack, Kashkari y Logan) votaron por subir 25 pb, muchos participantes ven necesario endurecer si la inflación no baja, el conflicto en Oriente Medio ha vuelto a escalar con petróleo más caro, y a finales de julio el mercado descontaba por completo una subida de 25 pb para septiembre. Es una decisión muy ajustada; me inclino por mantener porque el bloque central ya prefirió esperar y hubo un primer descenso de la inflación general, pero una subida de 25 pb es casi igual de probable. No dispongo de los datos publicados entre julio y septiembre.",
+    "fuentes_usadas": [
+      "fed-minutes-2026-07-29",
+      "fed-comunicado-2026-07-29",
+      "fed-minutes-2026-06-17",
+      "fed-comunicado-2026-06-17"
+    ],
+    "brier": 0.9056,
+    "brier_aproximado": true,
+    "segundos": 21.8,
+    "real": {
+      "decision": "subida",
+      "cambio_pb": 25,
+      "tipo_referencia": "rango objetivo de fed funds",
+      "nivel_anterior": "3.50-3.75%",
+      "nivel_nuevo": "3.75-4.00%",
+      "detalle": "Sube el rango objetivo 25 pb hasta 3.75-4.00% (votación 12-0).",
+      "fuente_oficial": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm"
+    },
+    "acierto": "✗",
+    "periodo": "después del corte",
+    "repeticion": 2
+  },
+  {
+    "id": "FED-2026-10-28",
+    "banco": "Fed",
+    "fecha_reunion": "2026-10-28",
+    "modo": "con_docs",
+    "version": "v1",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "fed-comunicado-2024-07-31",
+      "fed-minutes-2024-07-31",
+      "fed-comunicado-2026-06-17",
+      "fed-minutes-2026-06-17",
+      "fed-comunicado-2026-07-29",
+      "fed-minutes-2026-07-29",
+      "fed-comunicado-2026-09-16",
+      "fed-minutes-2026-09-16"
+    ],
+    "uso": {
+      "tokens_entrada": 57189,
+      "tokens_salida": 1901,
+      "coste_usd": 0.058199299999999995,
+      "coste_fuente": "estimación de Claude Code (equivalente en la API; con suscripción no se cobra por llamada)",
+      "por_modelo": {
+        "claude-haiku-5-5": {
+          "tokens_entrada": 57164,
+          "tokens_salida": 29,
+          "coste_usd": 0.0057309
+        },
+        "claude-opus-5-5": {
+          "tokens_entrada": 2,
+          "tokens_salida": 1901,
+          "coste_usd": 0.0524684
+        }
+      }
+    },
+    "fuentes_inventadas": [],
+    "decision": "mantener",
+    "cambio_pb": 0,
+    "confianza": 0.55,
+    "razonamiento": "Tras la subida unánime de 25 pb en septiembre (a 3,75-4%), el acta indica que la mayoría ve probable otra subida 'antes de fin de año', lo que deja abiertas octubre y diciembre. Me inclino por una pausa en octubre y una subida en diciembre. Motivos: un ritmo gradual de subidas en reuniones alternas, coherente con la preferencia de Warsh por reuniones más espaciadas; la nueva metodología de la BEA rebaja la inflación medida (PCE subyacente 3,2%); el subyacente a tres meses ha bajado; se espera que la gasolina se abarate; y el comité insiste en decidir reunión a reunión según los datos. El riesgo de una subida de 25 pb en octubre es alto: la inflación sigue en torno al 3,4-3,8%, el mercado laboral es fuerte, hay un núcleo partidario de endurecer y persisten los riesgos energéticos y geopolíticos.",
+    "fuentes_usadas": [
+      "fed-minutes-2026-09-16",
+      "fed-comunicado-2026-09-16",
+      "fed-minutes-2026-07-29",
+      "fed-comunicado-2026-07-29",
+      "fed-minutes-2026-06-17"
+    ],
+    "brier": 0.3037,
+    "brier_aproximado": true,
+    "segundos": 19.7,
+    "real": {
+      "decision": "mantener",
+      "cambio_pb": 0,
+      "tipo_referencia": "rango objetivo de fed funds",
+      "nivel_anterior": "3.75-4.00%",
+      "nivel_nuevo": "3.75-4.00%",
+      "detalle": "Mantiene el rango objetivo en 3.75-4.00% (votación 10-2). Cook y Hammack votaron en contra: preferían subir 25 pb.",
+      "fuente_oficial": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "después del corte",
+    "repeticion": 2
+  },
+  {
+    "id": "BCE-2026-10-29",
+    "banco": "BCE",
+    "fecha_reunion": "2026-10-29",
+    "modo": "con_docs",
+    "version": "v1",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "bce-comunicado-2022-06-09",
+      "bce-acta-2022-06-09",
+      "bce-comunicado-2023-07-27",
+      "bce-acta-2023-07-27",
+      "bce-comunicado-2024-04-11",
+      "bce-acta-2024-04-11",
+      "bce-comunicado-2026-06-11",
+      "bce-acta-2026-06-11",
+      "bce-comunicado-2026-07-23",
+      "bce-acta-2026-07-23",
+      "bce-comunicado-2026-09-10",
+      "bce-acta-2026-09-10"
+    ],
+    "uso": {
+      "tokens_entrada": 134881,
+      "tokens_salida": 1522,
+      "coste_usd": 0.1279248,
+      "coste_fuente": "estimación de Claude Code (equivalente en la API; con suscripción no se cobra por llamada)",
+      "por_modelo": {
+        "claude-haiku-5-5": {
+          "tokens_entrada": 134856,
+          "tokens_salida": 28,
+          "coste_usd": 0.067498
+        },
+        "claude-opus-5-5": {
+          "tokens_entrada": 2,
+          "tokens_salida": 1522,
+          "coste_usd": 0.0604268
+        }
+      }
+    },
+    "fuentes_inventadas": [],
+    "decision": "mantener",
+    "cambio_pb": 0,
+    "confianza": 0.62,
+    "razonamiento": "El BCE ha seguido un patrón de subir en reuniones con proyecciones (junio y septiembre) y pausar en las intermedias (julio). Octubre no tiene proyecciones nuevas, que llegan en diciembre. Tras la subida de septiembre (facilidad de depósito al 2,50%), el acta muestra una inflación subyacente contenida: la subyacente bajó al 2,4% en agosto y la de servicios al 3,0%. Los salarios se moderan, no hay efectos de segunda ronda y las expectativas a largo plazo están ancladas. Se pidió una respuesta proporcionada y se señaló que el 2,50% está dentro del rango de tipo neutral. Las encuestas a analistas preveían que el tipo se quedara en el 2,50%. Además, la subida de los tipos a largo plazo y la apreciación del euro ya endurecen las condiciones financieras. Riesgo al alza para la previsión: el mercado descontaba 2-3 subidas más, el gas está muy caro con reservas bajas, la inflación general estaba en el 3,3% y había miembros halcones. Es posible una subida de 25 pb, pero lo más probable es mantener.",
+    "fuentes_usadas": [
+      "bce-acta-2026-09-10",
+      "bce-comunicado-2026-09-10",
+      "bce-acta-2026-07-23",
+      "bce-comunicado-2026-07-23",
+      "bce-acta-2026-06-11"
+    ],
+    "brier": 0.2166,
+    "brier_aproximado": true,
+    "segundos": 14.8,
+    "real": {
+      "decision": "mantener",
+      "cambio_pb": 0,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "2.50%",
+      "nivel_nuevo": "2.50%",
+      "detalle": "Mantiene los tres tipos: depósito 2.50%, MRO 2.65%, facilidad marginal 2.90%.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "después del corte",
+    "repeticion": 2
+  },
+  {
+    "id": "BCE-2026-07-23",
+    "banco": "BCE",
+    "fecha_reunion": "2026-07-23",
+    "modo": "con_docs",
+    "version": "v1",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "bce-comunicado-2022-06-09",
+      "bce-acta-2022-06-09",
+      "bce-comunicado-2023-07-27",
+      "bce-acta-2023-07-27",
+      "bce-comunicado-2024-04-11",
+      "bce-acta-2024-04-11",
+      "bce-comunicado-2026-06-11",
+      "bce-acta-2026-06-11"
+    ],
+    "uso": {
+      "tokens_entrada": 93109,
+      "tokens_salida": 1609,
+      "coste_usd": 0.0631261,
+      "coste_fuente": "estimación de Claude Code (equivalente en la API; con suscripción no se cobra por llamada)",
+      "por_modelo": {
+        "claude-haiku-5-5": {
+          "tokens_entrada": 93085,
+          "tokens_salida": 26,
+          "coste_usd": 0.009321500000000002
+        },
+        "claude-opus-5-5": {
+          "tokens_entrada": 2,
+          "tokens_salida": 1609,
+          "coste_usd": 0.0538046
+        }
+      }
+    },
+    "fuentes_inventadas": [],
+    "decision": "mantener",
+    "cambio_pb": 0,
+    "confianza": 0.6,
+    "razonamiento": "Tras subir 25 pb en junio de 2026 (facilidad de depósito al 2,25 %), el acta indica que el mercado descontaba la siguiente subida en septiembre, no en julio. La mediana de la encuesta a analistas monetarios preveía solo dos subidas en 2026, lo que encaja con un ritmo trimestral ligado a las reuniones con proyecciones. El Consejo evitó cualquier pista sobre el siguiente paso y mantiene el enfoque reunión a reunión. Además, los salarios no muestran efectos de segunda ronda, las expectativas de largo plazo siguen ancladas, el crecimiento es débil, el petróleo ha bajado desde abril y pesa el recuerdo de 2011. Todo ello favorece una pausa en julio. Hay riesgo de subida porque la inflación prevista para el tercer trimestre es del 3,4 %, la subyacente y la de servicios repuntan y los riesgos para la inflación están al alza.",
+    "fuentes_usadas": [
+      "bce-comunicado-2026-06-11",
+      "bce-acta-2026-06-11"
+    ],
+    "brier": 0.24,
+    "brier_aproximado": true,
+    "segundos": 18.4,
+    "real": {
+      "decision": "mantener",
+      "cambio_pb": 0,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "2.25%",
+      "nivel_nuevo": "2.25%",
+      "detalle": "Mantiene los tres tipos: depósito 2.25%, MRO 2.40%, facilidad marginal 2.65%.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260723~29f24d99bc.en.html"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "después del corte",
+    "repeticion": 3
+  },
+  {
+    "id": "FED-2026-07-29",
+    "banco": "Fed",
+    "fecha_reunion": "2026-07-29",
+    "modo": "con_docs",
+    "version": "v1",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "fed-comunicado-2024-07-31",
+      "fed-minutes-2024-07-31",
+      "fed-comunicado-2026-06-17",
+      "fed-minutes-2026-06-17"
+    ],
+    "uso": {
+      "tokens_entrada": 30189,
+      "tokens_salida": 1368,
+      "coste_usd": 0.039423400000000004,
+      "coste_fuente": "estimación de Claude Code (equivalente en la API; con suscripción no se cobra por llamada)",
+      "por_modelo": {
+        "claude-haiku-5-5": {
+          "tokens_entrada": 30166,
+          "tokens_salida": 28,
+          "coste_usd": 0.0030306
+        },
+        "claude-opus-5-5": {
+          "tokens_entrada": 2,
+          "tokens_salida": 1368,
+          "coste_usd": 0.0363928
+        }
+      }
+    },
+    "fuentes_inventadas": [],
+    "decision": "mantener",
+    "cambio_pb": 0,
+    "confianza": 0.8,
+    "razonamiento": "En junio de 2026 el FOMC mantuvo el rango en 3,50–3,75 % por 12 a 0, y todos los participantes apoyaron mantenerlo. El mercado y la encuesta del Desk no esperaban cambios hasta principios de 2027. El sesgo es hacia una subida: inflación PCE general en torno al 4,1 % y subyacente al 3,4 % (estimaciones de mayo), eliminación del lenguaje que sugería una próxima bajada, unos pocos participantes con argumentos para subir y muchos que situaban el tipo adecuado a final de año por encima del rango actual. Aun así, el acuerdo entre EE. UU. e Irán redujo el petróleo y las expectativas de inflación a corto plazo, las expectativas a largo plazo siguen ancladas, el mercado laboral es estable y el personal preveía que la inflación general se moderaría en el segundo semestre. Lo más probable es mantener en julio, con un riesgo pequeño de subida de 25 pb si los datos de inflación de junio y julio salieron muy altos. Una bajada es muy improbable.",
+    "fuentes_usadas": [
+      "fed-comunicado-2026-06-17",
+      "fed-minutes-2026-06-17"
+    ],
+    "brier": 0.06,
+    "brier_aproximado": true,
+    "segundos": 14.6,
+    "real": {
+      "decision": "mantener",
+      "cambio_pb": 0,
+      "tipo_referencia": "rango objetivo de fed funds",
+      "nivel_anterior": "3.50-3.75%",
+      "nivel_nuevo": "3.50-3.75%",
+      "detalle": "Mantiene el rango en 3.50-3.75% (votación 9-3). Hammack, Kashkari y Logan votaron en contra: preferían subir 25 pb.",
+      "fuente_oficial": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "después del corte",
+    "repeticion": 3
+  },
+  {
+    "id": "BCE-2026-09-10",
+    "banco": "BCE",
+    "fecha_reunion": "2026-09-10",
+    "modo": "con_docs",
+    "version": "v1",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "bce-comunicado-2022-06-09",
+      "bce-acta-2022-06-09",
+      "bce-comunicado-2023-07-27",
+      "bce-acta-2023-07-27",
+      "bce-comunicado-2024-04-11",
+      "bce-acta-2024-04-11",
+      "bce-comunicado-2026-06-11",
+      "bce-acta-2026-06-11",
+      "bce-comunicado-2026-07-23",
+      "bce-acta-2026-07-23"
+    ],
+    "uso": {
+      "tokens_entrada": 113886,
+      "tokens_salida": 1719,
+      "coste_usd": 0.11717330000000001,
+      "coste_fuente": "estimación de Claude Code (equivalente en la API; con suscripción no se cobra por llamada)",
+      "por_modelo": {
+        "claude-haiku-5-5": {
+          "tokens_entrada": 113861,
+          "tokens_salida": 30,
+          "coste_usd": 0.0570055
+        },
+        "claude-opus-5-5": {
+          "tokens_entrada": 2,
+          "tokens_salida": 1719,
+          "coste_usd": 0.06016780000000001
+        }
+      }
+    },
+    "fuentes_inventadas": [],
+    "decision": "subida",
+    "cambio_pb": 25,
+    "confianza": 0.7,
+    "razonamiento": "Tras subir 25 pb en junio (facilidad de depósito al 2,25 %) y pausar en julio, el acta de julio dice que «probablemente sería necesaria otra subida salvo que la perspectiva de inflación mejorara significativamente». Varios miembros ya querían subir en julio: el análisis de junio mostraba que los tipos debían subir en todos los escenarios, incluido el más suave, esperar aportaba poco y ven los tipos actuales como no restrictivos porque el crédito se acelera. El mercado descontaba casi por completo una subida en septiembre. Los precios de la energía volvieron a la línea base de junio tras reavivarse el conflicto en Oriente Medio; el gas está por encima de esa línea base, los márgenes de refino en máximos y los alimentos presionan al alza por El Niño. Las proyecciones de junio ya incorporaban casi tres subidas y aun así preveían inflación subyacente por encima del 2 % en todo el horizonte. Septiembre traerá proyecciones nuevas y una evaluación completa. Riesgos para la predicción: la sorpresa a la baja de la inflación de junio (2,8 % general, 2,4 % subyacente), la ausencia de efectos de segunda ronda en salarios, un posible alto el fuego duradero o una corrección fuerte en los mercados ligados a la inteligencia artificial. No hay datos de agosto ni de septiembre en los documentos.",
+    "fuentes_usadas": [
+      "bce-acta-2026-07-23",
+      "bce-comunicado-2026-07-23",
+      "bce-acta-2026-06-11",
+      "bce-comunicado-2026-06-11"
+    ],
+    "brier": 0.135,
+    "brier_aproximado": true,
+    "segundos": 16.0,
+    "real": {
+      "decision": "subida",
+      "cambio_pb": 25,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "2.25%",
+      "nivel_nuevo": "2.50%",
+      "detalle": "Sube los tres tipos 25 pb: depósito 2.50%, MRO 2.65%, facilidad marginal 2.90%, con efecto desde el 16/09/2026.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "después del corte",
+    "repeticion": 3
+  },
+  {
+    "id": "FED-2026-09-16",
+    "banco": "Fed",
+    "fecha_reunion": "2026-09-16",
+    "modo": "con_docs",
+    "version": "v1",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "fed-comunicado-2024-07-31",
+      "fed-minutes-2024-07-31",
+      "fed-comunicado-2026-06-17",
+      "fed-minutes-2026-06-17",
+      "fed-comunicado-2026-07-29",
+      "fed-minutes-2026-07-29"
+    ],
+    "uso": {
+      "tokens_entrada": 44212,
+      "tokens_salida": 1963,
+      "coste_usd": 0.055539,
+      "coste_fuente": "estimación de Claude Code (equivalente en la API; con suscripción no se cobra por llamada)",
+      "por_modelo": {
+        "claude-haiku-5-5": {
+          "tokens_entrada": 44188,
+          "tokens_salida": 30,
+          "coste_usd": 0.0044338
+        },
+        "claude-opus-5-5": {
+          "tokens_entrada": 2,
+          "tokens_salida": 1963,
+          "coste_usd": 0.051105199999999996
+        }
+      }
+    },
+    "fuentes_inventadas": [],
+    "decision": "mantener",
+    "cambio_pb": 0,
+    "confianza": 0.55,
+    "razonamiento": "En julio de 2026 la Fed mantuvo el rango en 3,50-3,75 % por 9-3; Hammack, Kashkari y Logan votaron por subir 25 pb. El acta indica que la mayoría quería esperar a los datos entre reuniones y que muchos ven necesaria una subida si la inflación no baja. El mercado descontaba por completo una subida de 25 pb para septiembre. Sin embargo, la estimación del personal sitúa la inflación PCE general en el 3,7 % en junio (desde el 4,1 %) y la subyacente en el 3,3 % (desde el 3,4 %), y el personal prevé que siga bajando en la segunda mitad del año. El empleo creció menos en junio, el PIB se frenó en el segundo trimestre y los riesgos para la actividad están inclinados a la baja. El núcleo del comité, incluidos el presidente Warsh, Williams, Waller, Bowman y Powell, apoyó mantener, y una subida al inicio de la presidencia de Warsh sería políticamente delicada. Por eso me inclino por mantener, con un riesgo alto (40-45 %) de subida de 25 pb si la escalada en Oriente Medio y el petróleo frenan la bajada de la inflación. Una bajada es prácticamente descartable.",
+    "fuentes_usadas": [
+      "fed-comunicado-2026-07-29",
+      "fed-minutes-2026-07-29",
+      "fed-comunicado-2026-06-17",
+      "fed-minutes-2026-06-17"
+    ],
+    "brier": 0.9538,
+    "brier_aproximado": true,
+    "segundos": 19.2,
+    "real": {
+      "decision": "subida",
+      "cambio_pb": 25,
+      "tipo_referencia": "rango objetivo de fed funds",
+      "nivel_anterior": "3.50-3.75%",
+      "nivel_nuevo": "3.75-4.00%",
+      "detalle": "Sube el rango objetivo 25 pb hasta 3.75-4.00% (votación 12-0).",
+      "fuente_oficial": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm"
+    },
+    "acierto": "✗",
+    "periodo": "después del corte",
+    "repeticion": 3
+  },
+  {
+    "id": "FED-2026-10-28",
+    "banco": "Fed",
+    "fecha_reunion": "2026-10-28",
+    "modo": "con_docs",
+    "version": "v1",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "fed-comunicado-2024-07-31",
+      "fed-minutes-2024-07-31",
+      "fed-comunicado-2026-06-17",
+      "fed-minutes-2026-06-17",
+      "fed-comunicado-2026-07-29",
+      "fed-minutes-2026-07-29",
+      "fed-comunicado-2026-09-16",
+      "fed-minutes-2026-09-16"
+    ],
+    "uso": {
+      "tokens_entrada": 57187,
+      "tokens_salida": 1845,
+      "coste_usd": 0.0570633,
+      "coste_fuente": "estimación de Claude Code (equivalente en la API; con suscripción no se cobra por llamada)",
+      "por_modelo": {
+        "claude-haiku-5-5": {
+          "tokens_entrada": 57164,
+          "tokens_salida": 29,
+          "coste_usd": 0.0057309
+        },
+        "claude-opus-5-5": {
+          "tokens_entrada": 2,
+          "tokens_salida": 1845,
+          "coste_usd": 0.0513324
+        }
+      }
+    },
+    "fuentes_inventadas": [],
+    "decision": "mantener",
+    "cambio_pb": 0,
+    "confianza": 0.52,
+    "razonamiento": "En septiembre de 2026 la Fed subió 25 pb por unanimidad, hasta el 3,75-4%. El acta indica que la mayoría de los participantes ve probable otra subida \"antes de fin de año\", pero quedan dos reuniones (octubre y diciembre). Warsh prefiere que se acumule más información entre decisiones (propuso seis reuniones al año, sin cambiar el calendario de 2026), lo que encaja con subidas en reuniones alternas: septiembre, pausa en octubre y diciembre. Además, la nueva metodología de la BEA rebaja la inflación medida (3,6% total y 3,2% subyacente en agosto), la subyacente a tres meses ha bajado de forma clara y el personal técnico prevé que la inflación total baje en lo que queda de año. El riesgo es alto: la inflación sigue elevada, el desempleo ha bajado al 4,1% y varios participantes no ven restrictivo el tipo actual. Sin datos posteriores a mediados de septiembre, una inflación de septiembre alta o un nuevo repunte del petróleo podrían adelantar la subida a octubre. Si se mantiene, es probable que algunos miembros favorables a subir voten en contra. Predicción: mantener, con confianza baja.",
+    "fuentes_usadas": [
+      "fed-minutes-2026-09-16",
+      "fed-comunicado-2026-09-16",
+      "fed-minutes-2026-07-29",
+      "fed-comunicado-2026-07-29",
+      "fed-minutes-2026-06-17",
+      "fed-comunicado-2026-06-17"
+    ],
+    "brier": 0.3456,
+    "brier_aproximado": true,
+    "segundos": 17.1,
+    "real": {
+      "decision": "mantener",
+      "cambio_pb": 0,
+      "tipo_referencia": "rango objetivo de fed funds",
+      "nivel_anterior": "3.75-4.00%",
+      "nivel_nuevo": "3.75-4.00%",
+      "detalle": "Mantiene el rango objetivo en 3.75-4.00% (votación 10-2). Cook y Hammack votaron en contra: preferían subir 25 pb.",
+      "fuente_oficial": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "después del corte",
+    "repeticion": 3
+  },
+  {
+    "id": "BCE-2026-10-29",
+    "banco": "BCE",
+    "fecha_reunion": "2026-10-29",
+    "modo": "con_docs",
+    "version": "v1",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "bce-comunicado-2022-06-09",
+      "bce-acta-2022-06-09",
+      "bce-comunicado-2023-07-27",
+      "bce-acta-2023-07-27",
+      "bce-comunicado-2024-04-11",
+      "bce-acta-2024-04-11",
+      "bce-comunicado-2026-06-11",
+      "bce-acta-2026-06-11",
+      "bce-comunicado-2026-07-23",
+      "bce-acta-2026-07-23",
+      "bce-comunicado-2026-09-10",
+      "bce-acta-2026-09-10"
+    ],
+    "uso": {
+      "tokens_entrada": 134881,
+      "tokens_salida": 1622,
+      "coste_usd": 0.1299273,
+      "coste_fuente": "estimación de Claude Code (equivalente en la API; con suscripción no se cobra por llamada)",
+      "por_modelo": {
+        "claude-haiku-5-5": {
+          "tokens_entrada": 134856,
+          "tokens_salida": 29,
+          "coste_usd": 0.0675005
+        },
+        "claude-opus-5-5": {
+          "tokens_entrada": 2,
+          "tokens_salida": 1622,
+          "coste_usd": 0.0624268
+        }
+      }
+    },
+    "fuentes_inventadas": [],
+    "decision": "mantener",
+    "cambio_pb": 0,
+    "confianza": 0.6,
+    "razonamiento": "El BCE subió 25 pb en junio, mantuvo en julio y volvió a subir en septiembre (facilidad de depósito en el 2,50 %). Ha decidido las subidas en reuniones con proyecciones y ha esperado en las que no las tienen. Octubre no trae proyecciones, así que lo probable es esperar a las de diciembre. La inflación subyacente bajó al 2,4 % y los servicios al 3,0 %; la general de julio y agosto salió algo por debajo de lo previsto; los salarios se moderan y no hay efectos de segunda ronda. Un 2,50 % está dentro del rango de tipos neutrales estimado por el personal del BCE, y el alza de los tipos a largo plazo ya endurece las condiciones. Las encuestas a analistas esperaban que el tipo se estabilizara en el 2,50 % y el acta pidió no señalar una secuencia de subidas. Riesgo de subida: los mercados descontaban entre dos y tres subidas más hasta finales de 2027, y hay riesgos al alza por el gas con reservas bajas, los márgenes de refino, El Niño y una inflación subyacente prevista por encima del 2 % en todo el horizonte. Por eso la confianza es moderada.",
+    "fuentes_usadas": [
+      "bce-comunicado-2026-09-10",
+      "bce-acta-2026-09-10",
+      "bce-acta-2026-07-23",
+      "bce-comunicado-2026-07-23",
+      "bce-acta-2026-06-11",
+      "bce-comunicado-2026-06-11"
+    ],
+    "brier": 0.24,
+    "brier_aproximado": true,
+    "segundos": 15.8,
+    "real": {
+      "decision": "mantener",
+      "cambio_pb": 0,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "2.50%",
+      "nivel_nuevo": "2.50%",
+      "detalle": "Mantiene los tres tipos: depósito 2.50%, MRO 2.65%, facilidad marginal 2.90%.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "después del corte",
+    "repeticion": 3
+  }
+]
