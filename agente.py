@@ -1,6 +1,9 @@
 """Agente predictor de decisiones de tipos (versión básica, "antes").
 
-- Llama a la API (Claude por defecto, o Groq) SIN herramientas (ni búsqueda web ni fetch).
+- Llama al modelo SIN herramientas (ni búsqueda web ni fetch). Proveedores:
+    claude       API de Anthropic (ANTHROPIC_API_KEY)
+    groq         API de Groq (GROQ_API_KEY)
+    claude_code  CLI de Claude Code (`claude -p`) con la suscripción de Claude
 - Solo recibe documentos del banco del caso con fecha_publicacion < fecha_reunion.
 - Nunca lee casos.json: recibe solo {id, banco, fecha_reunion}.
 
@@ -9,10 +12,15 @@ Modos:
   sin_docs  el mismo prompt, sin documentos (¿acierta sin pruebas?)
   memoria   pregunta directa por la decisión (¿la recuerda?)
 
-Uso suelto:  python agente.py BCE 2024-06-06 [con_docs|sin_docs|memoria] [claude|groq]
+Uso suelto:  python agente.py BCE 2024-06-06 [con_docs|sin_docs|memoria] [claude|groq|claude_code]
+Comprobar el aislamiento de Claude Code:  python agente.py --comprobar-claude-code
 """
 import json
+import os
+import shutil
+import subprocess
 import sys
+import tempfile
 from datetime import date
 from pathlib import Path
 
@@ -20,7 +28,11 @@ import anthropic
 
 RAIZ = Path(__file__).parent
 # Modelo que se evalúa con cada proveedor.
-PROVEEDORES = {"claude": "claude-opus-5-5", "groq": "openai/gpt-oss-120b"}
+PROVEEDORES = {
+    "claude": "claude-opus-5-5",
+    "groq": "openai/gpt-oss-120b",
+    "claude_code": "claude-opus-5-5",
+}
 DECISIONES = ["subida", "bajada", "mantener"]
 
 ESQUEMA_PREDICCION = {
@@ -112,16 +124,24 @@ def crear_cliente(proveedor: str):
     if proveedor == "groq":
         from groq import Groq  # solo hace falta instalarlo si se usa Groq
         return Groq()
+    if proveedor == "claude_code":
+        ruta = shutil.which("claude")
+        if not ruta:
+            raise RuntimeError("no se encuentra la CLI `claude`: instala Claude Code e inicia sesión")
+        return ruta
     raise ValueError(f"proveedor desconocido: {proveedor}")
 
 
-def llamar(cliente, proveedor: str, sistema: str | None, prompt: str, esquema: dict) -> tuple[dict, str]:
+def llamar(cliente, proveedor: str, sistema: str | None, prompt: str, esquema: dict, anexo: str = "") -> tuple[dict, str]:
     """Una sola llamada sin herramientas (no hay búsqueda web) y sin reintento con otro
-    modelo: un rechazo o un error se registra como fallo. Devuelve (json, modelo que respondió)."""
+    modelo: un rechazo o un error se registra como fallo. Devuelve (json, modelo que respondió).
+    `anexo` son los documentos; en las APIs va justo detrás del prompt (mismo texto que antes)."""
     if proveedor == "claude":
-        return _llamar_claude(cliente, sistema, prompt, esquema)
+        return _llamar_claude(cliente, sistema, prompt + anexo, esquema)
     if proveedor == "groq":
-        return _llamar_groq(cliente, sistema, prompt, esquema)
+        return _llamar_groq(cliente, sistema, prompt + anexo, esquema)
+    if proveedor == "claude_code":
+        return _llamar_claude_code(cliente, sistema, prompt, esquema, anexo)
     raise ValueError(f"proveedor desconocido: {proveedor}")
 
 
@@ -164,6 +184,82 @@ def _llamar_groq(cliente, sistema, prompt, esquema):
     return json.loads(eleccion.message.content), resp.model
 
 
+# Claude Code añade su propio prompt de sistema si no se sustituye; en el modo memoria
+# (que en las APIs va sin prompt de sistema) se usa este, mínimo y neutro.
+SISTEMA_MINIMO_CLAUDE_CODE = "Responde en español."
+
+
+def _llamar_claude_code(ruta_claude, sistema, prompt, esquema, anexo):
+    """`claude -p` aislado: prompt de sistema sustituido, sin herramientas ni MCP, sin
+    CLAUDE.md ni avisos del sistema, sin guardar la sesión y en una carpeta vacía.
+    El prompt va como argumento y los documentos por la entrada estándar.
+    Diferencias con la API: Claude Code añade datos del entorno (carpeta, sistema
+    operativo) y no se fija el nivel de esfuerzo."""
+    with tempfile.TemporaryDirectory(prefix="agente_") as carpeta:
+        cmd, env = _comando_claude_code(ruta_claude, carpeta, sistema, prompt)
+        cmd += ["--output-format", "json", "--json-schema", json.dumps(esquema)]
+        r = subprocess.run(cmd, input=anexo, capture_output=True, text=True, encoding="utf-8",
+                           env=env, cwd=carpeta, timeout=900)
+    if r.returncode != 0 and not r.stdout.strip():
+        raise RuntimeError(f"claude terminó con código {r.returncode}: {r.stderr.strip()[:500]}")
+    datos = json.loads(r.stdout)
+    if datos.get("is_error"):
+        raise RuntimeError(f"Claude Code devolvió un error: {str(datos.get('result'))[:500]}")
+    if datos.get("stop_reason") == "refusal":
+        raise Rechazo(f"rechazo del modelo: {str(datos.get('result'))[:300]}")
+    salida = datos.get("structured_output")
+    if salida is None:
+        raise RuntimeError("Claude Code no devolvió una respuesta que cumpla el esquema")
+    modelos = list((datos.get("modelUsage") or {}).keys())
+    return salida, (", ".join(modelos) or PROVEEDORES["claude_code"]) + " (Claude Code)"
+
+
+def _comando_claude_code(ruta_claude, carpeta, sistema, prompt):
+    """Opciones de aislamiento comunes a la predicción y a la comprobación."""
+    env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}
+    env["CLAUDE_CODE_DISABLE_CLAUDE_MDS"] = "1"
+    env["CLAUDE_CODE_DISABLE_ATTACHMENTS"] = "1"
+    archivo_sistema = Path(carpeta) / "sistema.txt"
+    archivo_sistema.write_text(sistema or SISTEMA_MINIMO_CLAUDE_CODE, encoding="utf-8")
+    cmd = [
+        ruta_claude, "-p", prompt,
+        "--system-prompt-file", str(archivo_sistema),
+        "--tools", "",
+        "--disallowedTools", "mcp__*",
+        "--strict-mcp-config",
+        "--model", PROVEEDORES["claude_code"],
+        "--no-session-persistence",
+    ]
+    return cmd, env
+
+
+def comprobar_claude_code():
+    """Llamada mínima con el mismo aislamiento; muestra qué herramientas y modelo ve la sesión."""
+    ruta = crear_cliente("claude_code")
+    with tempfile.TemporaryDirectory(prefix="agente_") as carpeta:
+        cmd, env = _comando_claude_code(ruta, carpeta, None, "Di solo: hola")
+        cmd += ["--output-format", "stream-json", "--verbose"]
+        r = subprocess.run(cmd, input="", capture_output=True, text=True, encoding="utf-8",
+                           env=env, cwd=carpeta, timeout=300)
+    eventos = [json.loads(l) for l in r.stdout.splitlines() if l.strip().startswith("{")]
+    inicio = next((e for e in eventos if e.get("type") == "system" and e.get("subtype") == "init"), None)
+    final = next((e for e in eventos if e.get("type") == "result"), {})
+    if not inicio:
+        print("No se pudo leer el arranque de la sesión.", r.stderr.strip()[:500])
+        return
+    herramientas = inicio.get("tools", [])
+    print("modelo:          ", inicio.get("model"))
+    print("herramientas:    ", herramientas or "ninguna")
+    print("servidores MCP:  ", inicio.get("mcp_servers") or "ninguno")
+    print("respuesta:       ", str(final.get("result"))[:80])
+    print("autenticación:   ", inicio.get("apiKeySource"))
+    print()
+    if herramientas:
+        print("ATENCIÓN: la sesión tiene herramientas; no la uses para evaluar.")
+    else:
+        print("OK: sin herramientas.")
+
+
 def predecir(caso: dict, modo: str = "con_docs", cliente=None, proveedor: str = "claude") -> dict:
     """`caso` solo debe traer id, banco y fecha_reunion."""
     caso = {k: caso[k] for k in ("id", "banco", "fecha_reunion")}  # descarta cualquier otro campo
@@ -175,10 +271,8 @@ def predecir(caso: dict, modo: str = "con_docs", cliente=None, proveedor: str = 
         return {**caso, "modo": modo, "modelo": modelo, "docs_entregados": [], **salida}
 
     docs = cargar_docs(caso["banco"], caso["fecha_reunion"]) if modo == "con_docs" else []
-    prompt = PLANTILLA.format(
-        banco=caso["banco"], fecha=caso["fecha_reunion"], bloque_docs=formatear_docs(docs)
-    )
-    salida, modelo = llamar(cliente, proveedor, SISTEMA, prompt, ESQUEMA_PREDICCION)
+    prompt = PLANTILLA.format(banco=caso["banco"], fecha=caso["fecha_reunion"], bloque_docs="")
+    salida, modelo = llamar(cliente, proveedor, SISTEMA, prompt, ESQUEMA_PREDICCION, anexo=formatear_docs(docs))
     entregados = [d["id"] for d in docs]
     return {
         **caso,
@@ -193,6 +287,9 @@ def predecir(caso: dict, modo: str = "con_docs", cliente=None, proveedor: str = 
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
+    if sys.argv[1:] == ["--comprobar-claude-code"]:
+        comprobar_claude_code()
+        sys.exit(0)
     if len(sys.argv) < 3:
         print(__doc__)
         sys.exit(1)
