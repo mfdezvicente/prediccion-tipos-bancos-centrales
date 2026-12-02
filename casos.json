@@ -152,6 +152,19 @@
         "detalle": "Mantiene los tres tipos: depósito 2.50%, MRO 2.65%, facilidad marginal 2.90%.",
         "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html"
       }
+    },
+    {
+      "id": "FED-2026-12-09",
+      "banco": "Fed",
+      "fecha_reunion": "2026-12-09",
+      "real": null
+    },
+    {
+      "id": "BCE-2026-12-17",
+      "banco": "BCE",
+      "fecha_reunion": "2026-12-17",
+      "real": null
     }
-  ]
+  ],
+  "_nota_pendientes": "Los casos con \"real\": null aún no se han decidido. Se predicen antes de la reunión y el resultado se guarda en git (con fecha) para compararlo después. evaluar.py solo los ejecuta con --pendientes."
 }

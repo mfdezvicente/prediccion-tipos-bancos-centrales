@@ -98,6 +98,22 @@
       "url": "https://www.ecb.europa.eu/press/accounts/2026/html/ecb.mg261008~a10153d090.en.html"
     },
     {
+      "id": "bce-comunicado-2026-10-29",
+      "banco": "BCE",
+      "tipo": "comunicado de decisión",
+      "titulo": "Monetary policy decisions (29 October 2026)",
+      "fecha_publicacion": "2026-10-29",
+      "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html"
+    },
+    {
+      "id": "bce-acta-2026-10-29",
+      "banco": "BCE",
+      "tipo": "acta (account)",
+      "titulo": "Account of the monetary policy meeting of 28-29 October 2026",
+      "fecha_publicacion": "2026-11-26",
+      "url": "https://www.ecb.europa.eu/press/accounts/2026/html/ecb.mg261126~ccf28c8071.en.html"
+    },
+    {
       "id": "fed-comunicado-2024-07-31",
       "banco": "Fed",
       "tipo": "comunicado de decisión",
@@ -164,6 +180,22 @@
         "was corrected on November 3, 2026"
       ],
       "_nota_quitar_lineas": "La página actual incluye una nota de corrección de un cargo fechada el 3/11/2026, posterior a la reunión evaluada (28/10/2026). Se elimina para que no entre ninguna fecha posterior."
+    },
+    {
+      "id": "fed-comunicado-2026-10-28",
+      "banco": "Fed",
+      "tipo": "comunicado de decisión",
+      "titulo": "FOMC statement (28 October 2026)",
+      "fecha_publicacion": "2026-10-28",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
+    },
+    {
+      "id": "fed-minutes-2026-10-28",
+      "banco": "Fed",
+      "tipo": "acta (minutes)",
+      "titulo": "Minutes of the FOMC meeting of 27-28 October 2026",
+      "fecha_publicacion": "2026-11-18",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm"
     }
   ]
 }
