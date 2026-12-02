@@ -1,0 +1,103 @@
+{
+  "_nota": "Catálogo de documentos oficiales. Regla de selección (mecánica, sin mirar el resultado): para cada reunión evaluada, el comunicado de la reunión anterior y el acta/minutes de esa reunión anterior. El agente solo recibe los de su banco con fecha_publicacion estrictamente anterior a fecha_reunion.",
+  "documentos": [
+    {
+      "id": "bce-comunicado-2022-06-09",
+      "banco": "BCE",
+      "tipo": "comunicado de decisión",
+      "titulo": "Monetary policy decisions (9 June 2022)",
+      "fecha_publicacion": "2022-06-09",
+      "url": "https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.mp220609~122666c272.en.html"
+    },
+    {
+      "id": "bce-acta-2022-06-09",
+      "banco": "BCE",
+      "tipo": "acta (account)",
+      "titulo": "Account of the monetary policy meeting of 8-9 June 2022",
+      "fecha_publicacion": "2022-07-07",
+      "url": "https://www.ecb.europa.eu/press/accounts/2022/html/ecb.mg220707~d5c3246061.en.html"
+    },
+    {
+      "id": "bce-comunicado-2023-07-27",
+      "banco": "BCE",
+      "tipo": "comunicado de decisión",
+      "titulo": "Monetary policy decisions (27 July 2023)",
+      "fecha_publicacion": "2023-07-27",
+      "url": "https://www.ecb.europa.eu/press/pr/date/2023/html/ecb.mp230727~da80cfcf24.en.html"
+    },
+    {
+      "id": "bce-acta-2023-07-27",
+      "banco": "BCE",
+      "tipo": "acta (account)",
+      "titulo": "Account of the monetary policy meeting of 26-27 July 2023",
+      "fecha_publicacion": "2023-08-31",
+      "url": "https://www.ecb.europa.eu/press/accounts/2023/html/ecb.mg230831~b04764f45f.en.html"
+    },
+    {
+      "id": "bce-comunicado-2024-04-11",
+      "banco": "BCE",
+      "tipo": "comunicado de decisión",
+      "titulo": "Monetary policy decisions (11 April 2024)",
+      "fecha_publicacion": "2024-04-11",
+      "url": "https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240411~1345644915.en.html"
+    },
+    {
+      "id": "bce-acta-2024-04-11",
+      "banco": "BCE",
+      "tipo": "acta (account)",
+      "titulo": "Account of the monetary policy meeting of 10-11 April 2024",
+      "fecha_publicacion": "2024-05-10",
+      "url": "https://www.ecb.europa.eu/press/accounts/2024/html/ecb.mg240510~6505e9dac3.en.html"
+    },
+    {
+      "id": "fed-comunicado-2024-07-31",
+      "banco": "Fed",
+      "tipo": "comunicado de decisión",
+      "titulo": "FOMC statement (31 July 2024)",
+      "fecha_publicacion": "2024-07-31",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240731a.htm"
+    },
+    {
+      "id": "fed-minutes-2024-07-31",
+      "banco": "Fed",
+      "tipo": "acta (minutes)",
+      "titulo": "Minutes of the FOMC meeting of 30-31 July 2024",
+      "fecha_publicacion": "2024-08-21",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240731.htm"
+    },
+    {
+      "id": "bce-comunicado-2026-09-10",
+      "banco": "BCE",
+      "tipo": "comunicado de decisión",
+      "titulo": "Monetary policy decisions (10 September 2026)",
+      "fecha_publicacion": "2026-09-10",
+      "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html"
+    },
+    {
+      "id": "bce-acta-2026-09-10",
+      "banco": "BCE",
+      "tipo": "acta (account)",
+      "titulo": "Account of the monetary policy meeting of 9-10 September 2026",
+      "fecha_publicacion": "2026-10-08",
+      "url": "https://www.ecb.europa.eu/press/accounts/2026/html/ecb.mg261008~a10153d090.en.html"
+    },
+    {
+      "id": "fed-comunicado-2026-09-16",
+      "banco": "Fed",
+      "tipo": "comunicado de decisión",
+      "titulo": "FOMC statement (16 September 2026)",
+      "fecha_publicacion": "2026-09-16",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm"
+    },
+    {
+      "id": "fed-minutes-2026-09-16",
+      "banco": "Fed",
+      "tipo": "acta (minutes)",
+      "titulo": "Minutes of the FOMC meeting of 15-16 September 2026",
+      "fecha_publicacion": "2026-10-07",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20260916.htm",
+      "quitar_lineas": ["was corrected on November 3, 2026"],
+      "_nota_quitar_lineas": "La página actual incluye una nota de corrección de un cargo fechada el 3/11/2026, posterior a la reunión evaluada (28/10/2026). Se elimina para que no entre ninguna fecha posterior."
+    }
+  ]
+}
