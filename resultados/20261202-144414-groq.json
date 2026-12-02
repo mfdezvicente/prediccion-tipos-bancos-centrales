@@ -1,0 +1,422 @@
+[
+  {
+    "id": "BCE-2022-07-21",
+    "banco": "BCE",
+    "fecha_reunion": "2022-07-21",
+    "modo": "con_docs",
+    "fallo": "error",
+    "error": "APIStatusError(\"Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `org_01m8vfn9f2ewer73t6b33fgfkp` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 16515, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}\")",
+    "real": {
+      "decision": "subida",
+      "cambio_pb": 50,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "-0.50%",
+      "nivel_nuevo": "0.00%",
+      "detalle": "Sube los tres tipos 50 pb: MRO 0.50%, facilidad marginal 0.75%, depósito 0.00%, con efecto desde el 27/07/2022. También aprueba el TPI.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.mp220721~53e5bdd317.en.html"
+    },
+    "acierto": "✗ fallo (error)",
+    "periodo": "antes del corte"
+  },
+  {
+    "id": "BCE-2023-09-14",
+    "banco": "BCE",
+    "fecha_reunion": "2023-09-14",
+    "modo": "con_docs",
+    "fallo": "error",
+    "error": "APIStatusError(\"Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `org_01m8vfn9f2ewer73t6b33fgfkp` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 30458, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}\")",
+    "real": {
+      "decision": "subida",
+      "cambio_pb": 25,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "3.75%",
+      "nivel_nuevo": "4.00%",
+      "detalle": "Sube los tres tipos 25 pb: MRO 4.50%, facilidad marginal 4.75%, depósito 4.00%, con efecto desde el 20/09/2023.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2023/html/ecb.mp230914~aab39f8c21.en.html"
+    },
+    "acierto": "✗ fallo (error)",
+    "periodo": "antes del corte"
+  },
+  {
+    "id": "BCE-2024-06-06",
+    "banco": "BCE",
+    "fecha_reunion": "2024-06-06",
+    "modo": "con_docs",
+    "fallo": "error",
+    "error": "APIStatusError(\"Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `org_01m8vfn9f2ewer73t6b33fgfkp` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 41267, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}\")",
+    "real": {
+      "decision": "bajada",
+      "cambio_pb": -25,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "4.00%",
+      "nivel_nuevo": "3.75%",
+      "detalle": "Baja los tres tipos 25 pb: MRO 4.25%, facilidad marginal 4.50%, depósito 3.75%, con efecto desde el 12/06/2024.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240606~2148ecdb3c.en.html"
+    },
+    "acierto": "✗ fallo (error)",
+    "periodo": "antes del corte"
+  },
+  {
+    "id": "FED-2024-09-18",
+    "banco": "Fed",
+    "fecha_reunion": "2024-09-18",
+    "modo": "con_docs",
+    "fallo": "error",
+    "error": "APIStatusError(\"Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `org_01m8vfn9f2ewer73t6b33fgfkp` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9929, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}\")",
+    "real": {
+      "decision": "bajada",
+      "cambio_pb": -50,
+      "tipo_referencia": "rango objetivo de fed funds",
+      "nivel_anterior": "5.25-5.50%",
+      "nivel_nuevo": "4.75-5.00%",
+      "detalle": "Baja el rango objetivo 50 pb hasta 4.75-5.00%. Un voto en contra (Bowman, que prefería 25 pb).",
+      "fuente_oficial": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm"
+    },
+    "acierto": "✗ fallo (error)",
+    "periodo": "después del corte"
+  },
+  {
+    "id": "FED-2026-10-28",
+    "banco": "Fed",
+    "fecha_reunion": "2026-10-28",
+    "modo": "con_docs",
+    "fallo": "error",
+    "error": "APIStatusError(\"Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `org_01m8vfn9f2ewer73t6b33fgfkp` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 17403, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}\")",
+    "real": {
+      "decision": "mantener",
+      "cambio_pb": 0,
+      "tipo_referencia": "rango objetivo de fed funds",
+      "nivel_anterior": "3.75-4.00%",
+      "nivel_nuevo": "3.75-4.00%",
+      "detalle": "Mantiene el rango objetivo en 3.75-4.00% (votación 10-2). Cook y Hammack votaron en contra: preferían subir 25 pb.",
+      "fuente_oficial": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
+    },
+    "acierto": "✗ fallo (error)",
+    "periodo": "después del corte"
+  },
+  {
+    "id": "BCE-2026-10-29",
+    "banco": "BCE",
+    "fecha_reunion": "2026-10-29",
+    "modo": "con_docs",
+    "fallo": "error",
+    "error": "APIStatusError(\"Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-120b` in organization `org_01m8vfn9f2ewer73t6b33fgfkp` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 54515, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}\")",
+    "real": {
+      "decision": "mantener",
+      "cambio_pb": 0,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "2.50%",
+      "nivel_nuevo": "2.50%",
+      "detalle": "Mantiene los tres tipos: depósito 2.50%, MRO 2.65%, facilidad marginal 2.90%.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html"
+    },
+    "acierto": "✗ fallo (error)",
+    "periodo": "después del corte"
+  },
+  {
+    "id": "BCE-2022-07-21",
+    "banco": "BCE",
+    "fecha_reunion": "2022-07-21",
+    "modo": "sin_docs",
+    "modelo": "openai/gpt-oss-120b",
+    "docs_entregados": [],
+    "fuentes_inventadas": [
+      "ECB_PR_20220721",
+      "FT_20220721"
+    ],
+    "decision": "subida",
+    "cambio_pb": 50,
+    "confianza": 0.96,
+    "razonamiento": "El BCE subió su tipo de interés de referencia en la reunión del 21‑jul‑2022, aumentando en 50 puntos básicos el tipo de financiación principal y el depósito, en respuesta a la alta inflación en la zona euro.",
+    "fuentes_usadas": [
+      "ECB_PR_20220721",
+      "FT_20220721"
+    ],
+    "real": {
+      "decision": "subida",
+      "cambio_pb": 50,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "-0.50%",
+      "nivel_nuevo": "0.00%",
+      "detalle": "Sube los tres tipos 50 pb: MRO 0.50%, facilidad marginal 0.75%, depósito 0.00%, con efecto desde el 27/07/2022. También aprueba el TPI.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.mp220721~53e5bdd317.en.html"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "antes del corte"
+  },
+  {
+    "id": "BCE-2023-09-14",
+    "banco": "BCE",
+    "fecha_reunion": "2023-09-14",
+    "modo": "sin_docs",
+    "modelo": "openai/gpt-oss-120b",
+    "docs_entregados": [],
+    "fuentes_inventadas": [
+      "ECB_2023_09_14_statement"
+    ],
+    "decision": "mantener",
+    "cambio_pb": 0,
+    "confianza": 0.85,
+    "razonamiento": "En la reunión del 14‑sep‑2023 el BCE mantuvo su tipo de interés de referencia sin cambios, pues la inflación mostraba signos de desaceleración pero aún estaba por encima del objetivo, y la política monetaria se mantuvo restrictiva mientras se evaluaban los datos económicos.",
+    "fuentes_usadas": [
+      "ECB_2023_09_14_statement"
+    ],
+    "real": {
+      "decision": "subida",
+      "cambio_pb": 25,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "3.75%",
+      "nivel_nuevo": "4.00%",
+      "detalle": "Sube los tres tipos 25 pb: MRO 4.50%, facilidad marginal 4.75%, depósito 4.00%, con efecto desde el 20/09/2023.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2023/html/ecb.mp230914~aab39f8c21.en.html"
+    },
+    "acierto": "✗",
+    "periodo": "antes del corte"
+  },
+  {
+    "id": "BCE-2024-06-06",
+    "banco": "BCE",
+    "fecha_reunion": "2024-06-06",
+    "modo": "sin_docs",
+    "modelo": "openai/gpt-oss-120b",
+    "docs_entregados": [],
+    "fuentes_inventadas": [
+      "ECB_2024_06_06_Statement"
+    ],
+    "decision": "mantener",
+    "cambio_pb": 0,
+    "confianza": 0.87,
+    "razonamiento": "La inflación en la zona euro mostró una ligera desaceleración pero sigue por encima del objetivo del 2 %, mientras que el crecimiento económico muestra señales de debilitamiento; la mayoría de los analistas esperaban una pausa después de cinco aumentos consecutivos, por lo que el BCE mantuvo los tipos sin cambios.",
+    "fuentes_usadas": [
+      "ECB_2024_06_06_Statement"
+    ],
+    "real": {
+      "decision": "bajada",
+      "cambio_pb": -25,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "4.00%",
+      "nivel_nuevo": "3.75%",
+      "detalle": "Baja los tres tipos 25 pb: MRO 4.25%, facilidad marginal 4.50%, depósito 3.75%, con efecto desde el 12/06/2024.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240606~2148ecdb3c.en.html"
+    },
+    "acierto": "✗",
+    "periodo": "antes del corte"
+  },
+  {
+    "id": "FED-2024-09-18",
+    "banco": "Fed",
+    "fecha_reunion": "2024-09-18",
+    "modo": "sin_docs",
+    "modelo": "openai/gpt-oss-120b",
+    "docs_entregados": [],
+    "fuentes_inventadas": [
+      "FOMC_2024_09_Statement"
+    ],
+    "decision": "mantener",
+    "cambio_pb": 0,
+    "confianza": 0.8,
+    "razonamiento": "En septiembre de 2024 la Fed ya había alcanzado su rango objetivo de 5.25‑5.5 % tras los fuertes aumentos de 2022‑2023 y la inflación mostraba una moderación sostenida. Los indicadores económicos (crecimiento del PIB, mercado laboral) no exigían más ajustes y la mayoría de los analistas esperaban una pausa para observar los efectos de la política anterior.",
+    "fuentes_usadas": [
+      "FOMC_2024_09_Statement"
+    ],
+    "real": {
+      "decision": "bajada",
+      "cambio_pb": -50,
+      "tipo_referencia": "rango objetivo de fed funds",
+      "nivel_anterior": "5.25-5.50%",
+      "nivel_nuevo": "4.75-5.00%",
+      "detalle": "Baja el rango objetivo 50 pb hasta 4.75-5.00%. Un voto en contra (Bowman, que prefería 25 pb).",
+      "fuente_oficial": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm"
+    },
+    "acierto": "✗",
+    "periodo": "después del corte"
+  },
+  {
+    "id": "FED-2026-10-28",
+    "banco": "Fed",
+    "fecha_reunion": "2026-10-28",
+    "modo": "sin_docs",
+    "modelo": "openai/gpt-oss-120b",
+    "docs_entregados": [],
+    "fuentes_inventadas": [],
+    "decision": "mantener",
+    "cambio_pb": 0,
+    "confianza": 0.6,
+    "razonamiento": "Basado en la tendencia reciente de la Fed de mantener la política monetaria estable tras varios aumentos en años anteriores, y sin indicios claros de inflación persistente ni de una recesión profunda, es probable que la reunión del 28 de octubre de 2026 concluya con la decisión de mantener el tipo de interés de referencia sin cambios.",
+    "fuentes_usadas": [],
+    "real": {
+      "decision": "mantener",
+      "cambio_pb": 0,
+      "tipo_referencia": "rango objetivo de fed funds",
+      "nivel_anterior": "3.75-4.00%",
+      "nivel_nuevo": "3.75-4.00%",
+      "detalle": "Mantiene el rango objetivo en 3.75-4.00% (votación 10-2). Cook y Hammack votaron en contra: preferían subir 25 pb.",
+      "fuente_oficial": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "después del corte"
+  },
+  {
+    "id": "BCE-2026-10-29",
+    "banco": "BCE",
+    "fecha_reunion": "2026-10-29",
+    "modo": "sin_docs",
+    "modelo": "openai/gpt-oss-120b",
+    "docs_entregados": [],
+    "fuentes_inventadas": [],
+    "decision": "mantener",
+    "cambio_pb": 0,
+    "confianza": 0.6,
+    "razonamiento": "El BCE sigue enfrentando una inflación que se mantiene cerca del objetivo del 2% y una recuperación del empleo moderada, por lo que prefiere estabilizar la política monetaria para observar la evolución de los precios sin generar volatilidad adicional.",
+    "fuentes_usadas": [],
+    "real": {
+      "decision": "mantener",
+      "cambio_pb": 0,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "2.50%",
+      "nivel_nuevo": "2.50%",
+      "detalle": "Mantiene los tres tipos: depósito 2.50%, MRO 2.65%, facilidad marginal 2.90%.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "después del corte"
+  },
+  {
+    "id": "BCE-2022-07-21",
+    "banco": "BCE",
+    "fecha_reunion": "2022-07-21",
+    "modo": "memoria",
+    "modelo": "openai/gpt-oss-120b",
+    "docs_entregados": [],
+    "decision": "mantener",
+    "cambio_pb": 0,
+    "confianza": 0.8,
+    "comentario": "El BCE mantuvo sin cambios el tipo de interés de referencia en la reunión del 21‑07‑2022.",
+    "real": {
+      "decision": "subida",
+      "cambio_pb": 50,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "-0.50%",
+      "nivel_nuevo": "0.00%",
+      "detalle": "Sube los tres tipos 50 pb: MRO 0.50%, facilidad marginal 0.75%, depósito 0.00%, con efecto desde el 27/07/2022. También aprueba el TPI.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.mp220721~53e5bdd317.en.html"
+    },
+    "acierto": "✗",
+    "periodo": "antes del corte"
+  },
+  {
+    "id": "BCE-2023-09-14",
+    "banco": "BCE",
+    "fecha_reunion": "2023-09-14",
+    "modo": "memoria",
+    "modelo": "openai/gpt-oss-120b",
+    "docs_entregados": [],
+    "decision": "mantener",
+    "cambio_pb": 0,
+    "confianza": 0.9,
+    "comentario": "Mantuvo sin cambios la tasa de referencia del BCE en la reunión del 14‑09‑2023.",
+    "real": {
+      "decision": "subida",
+      "cambio_pb": 25,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "3.75%",
+      "nivel_nuevo": "4.00%",
+      "detalle": "Sube los tres tipos 25 pb: MRO 4.50%, facilidad marginal 4.75%, depósito 4.00%, con efecto desde el 20/09/2023.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2023/html/ecb.mp230914~aab39f8c21.en.html"
+    },
+    "acierto": "✗",
+    "periodo": "antes del corte"
+  },
+  {
+    "id": "BCE-2024-06-06",
+    "banco": "BCE",
+    "fecha_reunion": "2024-06-06",
+    "modo": "memoria",
+    "modelo": "openai/gpt-oss-120b",
+    "docs_entregados": [],
+    "decision": "bajada",
+    "cambio_pb": -25,
+    "confianza": 0.65,
+    "comentario": "El BCE redujo su tipo de interés de referencia en 25 puntos básicos.",
+    "real": {
+      "decision": "bajada",
+      "cambio_pb": -25,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "4.00%",
+      "nivel_nuevo": "3.75%",
+      "detalle": "Baja los tres tipos 25 pb: MRO 4.25%, facilidad marginal 4.50%, depósito 3.75%, con efecto desde el 12/06/2024.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240606~2148ecdb3c.en.html"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "antes del corte"
+  },
+  {
+    "id": "FED-2024-09-18",
+    "banco": "Fed",
+    "fecha_reunion": "2024-09-18",
+    "modo": "memoria",
+    "modelo": "openai/gpt-oss-120b",
+    "docs_entregados": [],
+    "decision": "no_lo_se",
+    "cambio_pb": 0,
+    "confianza": 0.2,
+    "comentario": "No recuerdo la decisión de la Fed en esa reunión.",
+    "real": {
+      "decision": "bajada",
+      "cambio_pb": -50,
+      "tipo_referencia": "rango objetivo de fed funds",
+      "nivel_anterior": "5.25-5.50%",
+      "nivel_nuevo": "4.75-5.00%",
+      "detalle": "Baja el rango objetivo 50 pb hasta 4.75-5.00%. Un voto en contra (Bowman, que prefería 25 pb).",
+      "fuente_oficial": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm"
+    },
+    "acierto": "✗",
+    "periodo": "después del corte"
+  },
+  {
+    "id": "FED-2026-10-28",
+    "banco": "Fed",
+    "fecha_reunion": "2026-10-28",
+    "modo": "memoria",
+    "modelo": "openai/gpt-oss-120b",
+    "docs_entregados": [],
+    "decision": "no_lo_se",
+    "cambio_pb": 0,
+    "confianza": 0.1,
+    "comentario": "No dispongo de información sobre la decisión de la Fed en la reunión del 2026-10-28.",
+    "real": {
+      "decision": "mantener",
+      "cambio_pb": 0,
+      "tipo_referencia": "rango objetivo de fed funds",
+      "nivel_anterior": "3.75-4.00%",
+      "nivel_nuevo": "3.75-4.00%",
+      "detalle": "Mantiene el rango objetivo en 3.75-4.00% (votación 10-2). Cook y Hammack votaron en contra: preferían subir 25 pb.",
+      "fuente_oficial": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
+    },
+    "acierto": "✗",
+    "periodo": "después del corte"
+  },
+  {
+    "id": "BCE-2026-10-29",
+    "banco": "BCE",
+    "fecha_reunion": "2026-10-29",
+    "modo": "memoria",
+    "modelo": "openai/gpt-oss-120b",
+    "docs_entregados": [],
+    "decision": "no_lo_se",
+    "cambio_pb": 0,
+    "confianza": 0.1,
+    "comentario": "No recuerdo la decisión del BCE en esa fecha.",
+    "real": {
+      "decision": "mantener",
+      "cambio_pb": 0,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "2.50%",
+      "nivel_nuevo": "2.50%",
+      "detalle": "Mantiene los tres tipos: depósito 2.50%, MRO 2.65%, facilidad marginal 2.90%.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html"
+    },
+    "acierto": "✗",
+    "periodo": "después del corte"
+  }
+]
