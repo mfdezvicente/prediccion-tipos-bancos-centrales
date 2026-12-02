@@ -1,6 +1,6 @@
 {
   "_nota": "Respuestas reales (campo 'real'). El agente NUNCA recibe este archivo: evaluar.py solo le pasa id, banco y fecha_reunion. Decisiones verificadas en los comunicados oficiales el 2026-12-02.",
-  "regla_seleccion_casos_2026": "Última reunión de cada banco entre julio y noviembre de 2026, elegida por fecha y no por resultado.",
+  "regla_seleccion_casos_2026": "Todas las reuniones de cada banco entre julio y noviembre de 2026 (las primeras posteriores al corte de claude-opus-5-5), sin filtrar por resultado. Hasta el 2/12/2026 la regla era 'solo la última reunión', que dejaba dos casos, ambos 'mantener'.",
   "cortes_modelo": {
     "_nota": "Se toma el último día del mes de corte como último día dentro del corte.",
     "claude-opus-5-5": {
@@ -67,6 +67,62 @@
         "nivel_nuevo": "4.75-5.00%",
         "detalle": "Baja el rango objetivo 50 pb hasta 4.75-5.00%. Un voto en contra (Bowman, que prefería 25 pb).",
         "fuente_oficial": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm"
+      }
+    },
+    {
+      "id": "BCE-2026-07-23",
+      "banco": "BCE",
+      "fecha_reunion": "2026-07-23",
+      "real": {
+        "decision": "mantener",
+        "cambio_pb": 0,
+        "tipo_referencia": "facilidad de depósito",
+        "nivel_anterior": "2.25%",
+        "nivel_nuevo": "2.25%",
+        "detalle": "Mantiene los tres tipos: depósito 2.25%, MRO 2.40%, facilidad marginal 2.65%.",
+        "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260723~29f24d99bc.en.html"
+      }
+    },
+    {
+      "id": "FED-2026-07-29",
+      "banco": "Fed",
+      "fecha_reunion": "2026-07-29",
+      "real": {
+        "decision": "mantener",
+        "cambio_pb": 0,
+        "tipo_referencia": "rango objetivo de fed funds",
+        "nivel_anterior": "3.50-3.75%",
+        "nivel_nuevo": "3.50-3.75%",
+        "detalle": "Mantiene el rango en 3.50-3.75% (votación 9-3). Hammack, Kashkari y Logan votaron en contra: preferían subir 25 pb.",
+        "fuente_oficial": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm"
+      }
+    },
+    {
+      "id": "BCE-2026-09-10",
+      "banco": "BCE",
+      "fecha_reunion": "2026-09-10",
+      "real": {
+        "decision": "subida",
+        "cambio_pb": 25,
+        "tipo_referencia": "facilidad de depósito",
+        "nivel_anterior": "2.25%",
+        "nivel_nuevo": "2.50%",
+        "detalle": "Sube los tres tipos 25 pb: depósito 2.50%, MRO 2.65%, facilidad marginal 2.90%, con efecto desde el 16/09/2026.",
+        "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html"
+      }
+    },
+    {
+      "id": "FED-2026-09-16",
+      "banco": "Fed",
+      "fecha_reunion": "2026-09-16",
+      "real": {
+        "decision": "subida",
+        "cambio_pb": 25,
+        "tipo_referencia": "rango objetivo de fed funds",
+        "nivel_anterior": "3.50-3.75%",
+        "nivel_nuevo": "3.75-4.00%",
+        "detalle": "Sube el rango objetivo 25 pb hasta 3.75-4.00% (votación 12-0).",
+        "fuente_oficial": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm"
       }
     },
     {

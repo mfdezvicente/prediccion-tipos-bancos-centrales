@@ -50,20 +50,36 @@
       "url": "https://www.ecb.europa.eu/press/accounts/2024/html/ecb.mg240510~6505e9dac3.en.html"
     },
     {
-      "id": "fed-comunicado-2024-07-31",
-      "banco": "Fed",
+      "id": "bce-comunicado-2026-06-11",
+      "banco": "BCE",
       "tipo": "comunicado de decisión",
-      "titulo": "FOMC statement (31 July 2024)",
-      "fecha_publicacion": "2024-07-31",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240731a.htm"
+      "titulo": "Monetary policy decisions (11 June 2026)",
+      "fecha_publicacion": "2026-06-11",
+      "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260611~4d41bd5e83.en.html"
     },
     {
-      "id": "fed-minutes-2024-07-31",
-      "banco": "Fed",
-      "tipo": "acta (minutes)",
-      "titulo": "Minutes of the FOMC meeting of 30-31 July 2024",
-      "fecha_publicacion": "2024-08-21",
-      "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240731.htm"
+      "id": "bce-acta-2026-06-11",
+      "banco": "BCE",
+      "tipo": "acta (account)",
+      "titulo": "Account of the monetary policy meeting of 10-11 June 2026",
+      "fecha_publicacion": "2026-07-09",
+      "url": "https://www.ecb.europa.eu/press/accounts/2026/html/ecb.mg260709~0e7f8241c9.en.html"
+    },
+    {
+      "id": "bce-comunicado-2026-07-23",
+      "banco": "BCE",
+      "tipo": "comunicado de decisión",
+      "titulo": "Monetary policy decisions (23 July 2026)",
+      "fecha_publicacion": "2026-07-23",
+      "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260723~29f24d99bc.en.html"
+    },
+    {
+      "id": "bce-acta-2026-07-23",
+      "banco": "BCE",
+      "tipo": "acta (account)",
+      "titulo": "Account of the monetary policy meeting of 22-23 July 2026",
+      "fecha_publicacion": "2026-08-27",
+      "url": "https://www.ecb.europa.eu/press/accounts/2026/html/ecb.mg260827~f06c21fd54.en.html"
     },
     {
       "id": "bce-comunicado-2026-09-10",
@@ -82,6 +98,54 @@
       "url": "https://www.ecb.europa.eu/press/accounts/2026/html/ecb.mg261008~a10153d090.en.html"
     },
     {
+      "id": "fed-comunicado-2024-07-31",
+      "banco": "Fed",
+      "tipo": "comunicado de decisión",
+      "titulo": "FOMC statement (31 July 2024)",
+      "fecha_publicacion": "2024-07-31",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240731a.htm"
+    },
+    {
+      "id": "fed-minutes-2024-07-31",
+      "banco": "Fed",
+      "tipo": "acta (minutes)",
+      "titulo": "Minutes of the FOMC meeting of 30-31 July 2024",
+      "fecha_publicacion": "2024-08-21",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20240731.htm"
+    },
+    {
+      "id": "fed-comunicado-2026-06-17",
+      "banco": "Fed",
+      "tipo": "comunicado de decisión",
+      "titulo": "FOMC statement (17 June 2026)",
+      "fecha_publicacion": "2026-06-17",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm"
+    },
+    {
+      "id": "fed-minutes-2026-06-17",
+      "banco": "Fed",
+      "tipo": "acta (minutes)",
+      "titulo": "Minutes of the FOMC meeting of 16-17 June 2026",
+      "fecha_publicacion": "2026-07-08",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20260617.htm"
+    },
+    {
+      "id": "fed-comunicado-2026-07-29",
+      "banco": "Fed",
+      "tipo": "comunicado de decisión",
+      "titulo": "FOMC statement (29 July 2026)",
+      "fecha_publicacion": "2026-07-29",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm"
+    },
+    {
+      "id": "fed-minutes-2026-07-29",
+      "banco": "Fed",
+      "tipo": "acta (minutes)",
+      "titulo": "Minutes of the FOMC meeting of 28-29 July 2026",
+      "fecha_publicacion": "2026-08-19",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20260729.htm"
+    },
+    {
       "id": "fed-comunicado-2026-09-16",
       "banco": "Fed",
       "tipo": "comunicado de decisión",
@@ -96,7 +160,9 @@
       "titulo": "Minutes of the FOMC meeting of 15-16 September 2026",
       "fecha_publicacion": "2026-10-07",
       "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20260916.htm",
-      "quitar_lineas": ["was corrected on November 3, 2026"],
+      "quitar_lineas": [
+        "was corrected on November 3, 2026"
+      ],
       "_nota_quitar_lineas": "La página actual incluye una nota de corrección de un cargo fechada el 3/11/2026, posterior a la reunión evaluada (28/10/2026). Se elimina para que no entre ninguna fecha posterior."
     }
   ]
