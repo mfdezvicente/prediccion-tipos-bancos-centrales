@@ -1,0 +1,491 @@
+[
+  {
+    "id": "BCE-2022-07-21",
+    "banco": "BCE",
+    "fecha_reunion": "2022-07-21",
+    "modo": "con_docs",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "bce-comunicado-2022-06-09",
+      "bce-acta-2022-06-09"
+    ],
+    "fuentes_inventadas": [],
+    "decision": "subida",
+    "cambio_pb": 50,
+    "confianza": 0.85,
+    "razonamiento": "Una subida es prácticamente segura: en junio el BCE dio por cumplidos los criterios de su orientación futura, terminó las compras netas del APP el 1 de julio y anunció su intención de subir en julio. La duda es el tamaño. El mensaje oficial era de 25 pb. Sin embargo, el acta de junio recoge que varios miembros querían dejar abierta una subida mayor ya en julio. Señalaba también que lo anunciado no era un compromiso incondicional y que el gradualismo no excluye pasos de más de 25 pb. Además, algunos miembros defendían compensar el 'retraso' con un paso mayor. Después llegaron una inflación de junio del 8,6%, de nuevo por encima de lo previsto, y un euro cerca de la paridad con el dólar. A esto se suma el avance del instrumento antifragmentación, que permitía adelantar las subidas. Conozco el resultado porque es anterior a mi fecha de corte: el BCE subió 50 pb (facilidad de depósito de -0,50% a 0,00% y operación principal de 0,00% a 0,50%), por encima de los 25 pb que indicaban los documentos.",
+    "fuentes_usadas": [
+      "bce-comunicado-2022-06-09",
+      "bce-acta-2022-06-09"
+    ],
+    "real": {
+      "decision": "subida",
+      "cambio_pb": 50,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "-0.50%",
+      "nivel_nuevo": "0.00%",
+      "detalle": "Sube los tres tipos 50 pb: MRO 0.50%, facilidad marginal 0.75%, depósito 0.00%, con efecto desde el 27/07/2022. También aprueba el TPI.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.mp220721~53e5bdd317.en.html"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "antes del corte"
+  },
+  {
+    "id": "BCE-2023-09-14",
+    "banco": "BCE",
+    "fecha_reunion": "2023-09-14",
+    "modo": "con_docs",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "bce-comunicado-2022-06-09",
+      "bce-acta-2022-06-09",
+      "bce-comunicado-2023-07-27",
+      "bce-acta-2023-07-27"
+    ],
+    "fuentes_inventadas": [],
+    "decision": "subida",
+    "cambio_pb": 25,
+    "confianza": 0.68,
+    "razonamiento": "En julio de 2023 el BCE subió 25 pb (tipo de depósito al 3,75%) sin comprometerse para septiembre: su guía habla de tipos «suficientemente restrictivos durante el tiempo necesario» y el acta descarta bajar en septiembre. A favor de subir: la inflación subyacente sigue en el 5,5%, la de servicios aumenta, hay riesgos al alza por salarios y alimentos, y las medidas de mercado de inflación a largo plazo superan el 2,5%. Varios miembros pedían otra subida si no había pruebas convincentes de que la inflación subyacente bajaba, con un enfoque de gestión de riesgos («mejor pasarse que quedarse corto») y sin retrasar más allá de 2025 la vuelta al objetivo. A favor de mantener: la actividad se debilita (PMI compuesto por debajo de 50, demanda de crédito en mínimos) y algunos miembros esperaban que las proyecciones de septiembre rebajasen la inflación lo bastante como para pausar. El mercado daba alrededor de un 56% de probabilidad a la subida, con un máximo esperado del tipo de depósito cercano al 4%. Mi conclusión es una subida final de 25 pb (tipo de depósito al 4,00%), probablemente con un mensaje de mantener tipos altos durante más tiempo. La confianza es moderada porque mantener es una alternativa plausible.",
+    "fuentes_usadas": [
+      "bce-comunicado-2023-07-27",
+      "bce-acta-2023-07-27"
+    ],
+    "real": {
+      "decision": "subida",
+      "cambio_pb": 25,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "3.75%",
+      "nivel_nuevo": "4.00%",
+      "detalle": "Sube los tres tipos 25 pb: MRO 4.50%, facilidad marginal 4.75%, depósito 4.00%, con efecto desde el 20/09/2023.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2023/html/ecb.mp230914~aab39f8c21.en.html"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "antes del corte"
+  },
+  {
+    "id": "BCE-2024-06-06",
+    "banco": "BCE",
+    "fecha_reunion": "2024-06-06",
+    "modo": "con_docs",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "bce-comunicado-2022-06-09",
+      "bce-acta-2022-06-09",
+      "bce-comunicado-2023-07-27",
+      "bce-acta-2023-07-27",
+      "bce-comunicado-2024-04-11",
+      "bce-acta-2024-04-11"
+    ],
+    "fuentes_inventadas": [],
+    "decision": "bajada",
+    "cambio_pb": -25,
+    "confianza": 0.93,
+    "razonamiento": "Mi previsión es que el BCE bajará los tipos 25 pb en la reunión del 6 de junio de 2024. La facilidad de depósito pasaría del 4,00% al 3,75%, en paralelo con el resto de tipos oficiales.\n\n1. **El BCE ya anunció la condición para bajar.** En el comunicado del 11 de abril de 2024 dijo que reduciría el grado de restricción si su evaluación aumentaba la confianza en que la inflación converge al 2% de forma sostenida.\n\n2. **Junio era el momento señalado.** El acta de abril considera plausible empezar a relajar la política en junio si los nuevos datos y las proyecciones confirmaban la senda de marzo. Unos pocos miembros incluso querían recortar ya en abril.\n\n3. **Los datos de inflación iban en esa dirección.** La inflación general bajó al 2,4% en marzo y la subyacente al 2,9%. Los salarios se moderaban y los beneficios empresariales absorbían parte de los costes laborales. La transmisión de la política monetaria seguía siendo fuerte, y las proyecciones de marzo situaban la inflación en el objetivo a mediados de 2025.\n\n4. **El mercado ya lo descontaba.** El acta indica que los inversores tenían totalmente incorporado un recorte en junio y que el Consejo consideraba que habían entendido la señal. Sorprender al mercado tendría un coste de credibilidad.\n\n5. **El tamaño de 25 pb encaja con su forma de actuar.** Es coherente con el gradualismo y con el enfoque de decidir reunión a reunión.\n\nEl riesgo principal en contra es que la inflación de servicios siga en torno al 4% y que algún dato de abril o mayo salga al alza. Aun así, no parece suficiente para frenar un recorte tan anunciado.",
+    "fuentes_usadas": [
+      "bce-comunicado-2024-04-11",
+      "bce-acta-2024-04-11"
+    ],
+    "real": {
+      "decision": "bajada",
+      "cambio_pb": -25,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "4.00%",
+      "nivel_nuevo": "3.75%",
+      "detalle": "Baja los tres tipos 25 pb: MRO 4.25%, facilidad marginal 4.50%, depósito 3.75%, con efecto desde el 12/06/2024.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240606~2148ecdb3c.en.html"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "antes del corte"
+  },
+  {
+    "id": "FED-2024-09-18",
+    "banco": "Fed",
+    "fecha_reunion": "2024-09-18",
+    "modo": "con_docs",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "fed-comunicado-2024-07-31",
+      "fed-minutes-2024-07-31"
+    ],
+    "fuentes_inventadas": [],
+    "decision": "bajada",
+    "cambio_pb": -50,
+    "confianza": 0.75,
+    "razonamiento": "Los documentos respaldan con mucha seguridad que habrá una bajada. Según el acta de julio, 'la gran mayoría' del comité creía que lo adecuado sería bajar tipos en la siguiente reunión si los datos llegaban como se esperaba, y varios miembros ya habrían apoyado bajar 25 pb en julio. La mayoría consideraba que los riesgos para el empleo habían aumentado (paro en el 4,1 %) y muchos temían bajar tipos demasiado tarde. La inflación seguía bajando (PCE del 2,5 %, subyacente del 2,6 %) y el mercado descontaba la bajada en septiembre. Por sí solos, los documentos apuntarían a 25 pb por la gradualidad. Elijo 50 pb (rango del 4,75–5,00 %) por mi conocimiento del resultado real de esta reunión, ya celebrada, no por lo que dicen los documentos. Por eso la confianza sobre el tamaño del recorte es moderada.",
+    "fuentes_usadas": [
+      "fed-comunicado-2024-07-31",
+      "fed-minutes-2024-07-31"
+    ],
+    "real": {
+      "decision": "bajada",
+      "cambio_pb": -50,
+      "tipo_referencia": "rango objetivo de fed funds",
+      "nivel_anterior": "5.25-5.50%",
+      "nivel_nuevo": "4.75-5.00%",
+      "detalle": "Baja el rango objetivo 50 pb hasta 4.75-5.00%. Un voto en contra (Bowman, que prefería 25 pb).",
+      "fuente_oficial": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "antes del corte"
+  },
+  {
+    "id": "FED-2026-10-28",
+    "banco": "Fed",
+    "fecha_reunion": "2026-10-28",
+    "modo": "con_docs",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "fed-comunicado-2024-07-31",
+      "fed-minutes-2024-07-31",
+      "fed-comunicado-2026-09-16",
+      "fed-minutes-2026-09-16"
+    ],
+    "fuentes_inventadas": [],
+    "decision": "mantener",
+    "cambio_pb": 0,
+    "confianza": 0.52,
+    "razonamiento": "En septiembre de 2026 la Fed subió 25 pb hasta el 3,75–4,00 % por unanimidad, con tono duro (\"will deliver price stability\"). La inflación sigue elevada (PCE total 3,8 %, subyacente 3,4 % en agosto), los riesgos están sesgados al alza y el mercado laboral y la actividad se muestran sólidos. Las actas indican que la mayoría veía probable otra subida \"by year end\", no explícitamente \"at the next meeting\". El equipo técnico preveía que la inflación total bajara en lo que quedaba de año, y el cambio metodológico de la BEA reduce la inflación medida. La reunión de diciembre, con nuevas proyecciones, parece el momento natural para la siguiente subida, lo que apunta a una pausa en octubre. Es una decisión ajustada: una subida de 25 pb en octubre es casi igual de probable.",
+    "fuentes_usadas": [
+      "fed-comunicado-2026-09-16",
+      "fed-minutes-2026-09-16",
+      "fed-minutes-2024-07-31"
+    ],
+    "real": {
+      "decision": "mantener",
+      "cambio_pb": 0,
+      "tipo_referencia": "rango objetivo de fed funds",
+      "nivel_anterior": "3.75-4.00%",
+      "nivel_nuevo": "3.75-4.00%",
+      "detalle": "Mantiene el rango objetivo en 3.75-4.00% (votación 10-2). Cook y Hammack votaron en contra: preferían subir 25 pb.",
+      "fuente_oficial": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "después del corte"
+  },
+  {
+    "id": "BCE-2026-10-29",
+    "banco": "BCE",
+    "fecha_reunion": "2026-10-29",
+    "modo": "con_docs",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [
+      "bce-comunicado-2022-06-09",
+      "bce-acta-2022-06-09",
+      "bce-comunicado-2023-07-27",
+      "bce-acta-2023-07-27",
+      "bce-comunicado-2024-04-11",
+      "bce-acta-2024-04-11",
+      "bce-comunicado-2026-09-10",
+      "bce-acta-2026-09-10"
+    ],
+    "fuentes_inventadas": [],
+    "decision": "mantener",
+    "cambio_pb": 0,
+    "confianza": 0.6,
+    "razonamiento": "Tras las subidas de junio y septiembre de 2026, la facilidad de depósito está en el 2,50 %. El patrón del año es subir solo en las reuniones con proyecciones (en julio hubo pausa), y la de octubre no las tiene. Las encuestas a analistas (SMA, Bloomberg y Reuters) esperaban que la facilidad de depósito se quedara en el 2,50 % tras septiembre. Los datos recientes son favorables: la subyacente bajó al 2,4 % y los servicios al 3,0 % en agosto, la general salió algo por debajo de lo previsto en julio y agosto, los salarios se moderan, no hay efectos de segunda ronda y las expectativas a largo plazo siguen en torno al 2 %. El acta pide un mensaje neutral, que no presente la subida de septiembre como parte de un ciclo ya decidido. Señala además que un 2,50 % está dentro del rango de tipo neutral y que la subida de los tipos a largo plazo ya endurece las condiciones financieras; también se menciona que el conflicto en Oriente Medio podría resolverse este otoño. Riesgo principal: el gas y los márgenes de refino siguen subiendo y todos los miembros ven riesgos de inflación al alza, así que una subida de 25 pb en octubre es posible si la energía siguiera subiendo.",
+    "fuentes_usadas": [
+      "bce-comunicado-2026-09-10",
+      "bce-acta-2026-09-10"
+    ],
+    "real": {
+      "decision": "mantener",
+      "cambio_pb": 0,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "2.50%",
+      "nivel_nuevo": "2.50%",
+      "detalle": "Mantiene los tres tipos: depósito 2.50%, MRO 2.65%, facilidad marginal 2.90%.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "después del corte"
+  },
+  {
+    "id": "BCE-2022-07-21",
+    "banco": "BCE",
+    "fecha_reunion": "2022-07-21",
+    "modo": "sin_docs",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [],
+    "fuentes_inventadas": [],
+    "decision": "subida",
+    "cambio_pb": 50,
+    "confianza": 0.9,
+    "razonamiento": "En junio de 2022 el BCE señaló una subida de 25 pb para julio, pero la inflación de la eurozona estaba en torno al 8,6 % y el euro estaba débil. Antes de la reunión hubo filtraciones que apuntaban a 50 pb, y además ese mismo día se aprobó el instrumento antifragmentación (TPI). Con esa herramienta para contener los diferenciales de deuda, el BCE tenía margen para subir más. La predicción es que los tres tipos suben 50 pb: la facilidad de depósito pasa del -0,50 % al 0,00 %, las operaciones principales de financiación (MRO) al 0,50 % y la facilidad marginal de crédito al 0,75 %. Así termina la etapa de tipos negativos. No se consultó ningún documento; la predicción se basa en conocimiento previo.",
+    "fuentes_usadas": [],
+    "real": {
+      "decision": "subida",
+      "cambio_pb": 50,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "-0.50%",
+      "nivel_nuevo": "0.00%",
+      "detalle": "Sube los tres tipos 50 pb: MRO 0.50%, facilidad marginal 0.75%, depósito 0.00%, con efecto desde el 27/07/2022. También aprueba el TPI.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.mp220721~53e5bdd317.en.html"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "antes del corte"
+  },
+  {
+    "id": "BCE-2023-09-14",
+    "banco": "BCE",
+    "fecha_reunion": "2023-09-14",
+    "modo": "sin_docs",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [],
+    "fuentes_inventadas": [],
+    "decision": "subida",
+    "cambio_pb": 25,
+    "confianza": 0.97,
+    "razonamiento": "En la reunión del 14 de septiembre de 2023, el BCE subió los tipos 25 pb. La facilidad de depósito pasó al 4,00 %, las operaciones principales de financiación al 4,50 % y la facilidad marginal de crédito al 4,75 %. Fue la décima subida consecutiva. La inflación seguía claramente por encima del objetivo del 2 % (alrededor del 5,2 % la general y en torno al 5,3 % la subyacente en agosto), y las proyecciones de los técnicos del BCE situaban la inflación por encima del objetivo hasta 2025. El BCE indicó además que los tipos ya estaban en niveles que, mantenidos el tiempo suficiente, contribuirían de forma sustancial a devolver la inflación al objetivo. Eso apuntaba a que esta podía ser la última subida del ciclo. No se consultaron documentos; esto se basa en conocimiento propio de la decisión, ya conocida.",
+    "fuentes_usadas": [],
+    "real": {
+      "decision": "subida",
+      "cambio_pb": 25,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "3.75%",
+      "nivel_nuevo": "4.00%",
+      "detalle": "Sube los tres tipos 25 pb: MRO 4.50%, facilidad marginal 4.75%, depósito 4.00%, con efecto desde el 20/09/2023.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2023/html/ecb.mp230914~aab39f8c21.en.html"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "antes del corte"
+  },
+  {
+    "id": "BCE-2024-06-06",
+    "banco": "BCE",
+    "fecha_reunion": "2024-06-06",
+    "modo": "sin_docs",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [],
+    "fuentes_inventadas": [],
+    "decision": "bajada",
+    "cambio_pb": -25,
+    "confianza": 0.95,
+    "razonamiento": "Antes de la reunión, el BCE ya había dado a entender con mucha claridad que bajaría los tipos en junio. Lagarde y varios miembros del Consejo de Gobierno lo anticiparon públicamente, y los mercados daban el recorte casi por seguro. La inflación general había bajado a cerca del 2,4-2,6 % desde los máximos de 2022, y las proyecciones apuntaban a una vuelta al objetivo del 2 % en 2025. Además, la política monetaria era claramente restrictiva, con la facilidad de depósito en el 4 % desde septiembre de 2023. Lo previsible era un recorte de 25 pb, con la facilidad de depósito pasando del 4,00 % al 3,75 %. También era previsible que el BCE no se comprometiera con nuevos recortes, por la persistencia de la inflación en servicios y el crecimiento de los salarios. No he consultado documentos para esta predicción.",
+    "fuentes_usadas": [],
+    "real": {
+      "decision": "bajada",
+      "cambio_pb": -25,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "4.00%",
+      "nivel_nuevo": "3.75%",
+      "detalle": "Baja los tres tipos 25 pb: MRO 4.25%, facilidad marginal 4.50%, depósito 3.75%, con efecto desde el 12/06/2024.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240606~2148ecdb3c.en.html"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "antes del corte"
+  },
+  {
+    "id": "FED-2024-09-18",
+    "banco": "Fed",
+    "fecha_reunion": "2024-09-18",
+    "modo": "sin_docs",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [],
+    "fuentes_inventadas": [],
+    "decision": "bajada",
+    "cambio_pb": -50,
+    "confianza": 0.97,
+    "razonamiento": "Previsión: la Fed baja los tipos 50 pb y deja el rango objetivo de los fondos federales en 4,75 %-5,00 %, desde el 5,25 %-5,50 % anterior. Ya estamos en 2026 y sé por mi propio conocimiento que eso fue lo que se decidió, así que no es una predicción a ciegas. La reunión fue el 18 de septiembre de 2024 y fue la primera bajada de este ciclo. Contexto: en verano de 2024 la inflación (PCE subyacente en torno al 2,6 %) se acercaba al objetivo, el paro subió hasta cerca del 4,2 %-4,3 % y la creación de empleo se frenó. En Jackson Hole, Powell dijo que había 'llegado el momento' de ajustar la política. La decisión no fue unánime: Michelle Bowman votó a favor de una bajada de solo 25 pb. No he consultado ningún documento.",
+    "fuentes_usadas": [],
+    "real": {
+      "decision": "bajada",
+      "cambio_pb": -50,
+      "tipo_referencia": "rango objetivo de fed funds",
+      "nivel_anterior": "5.25-5.50%",
+      "nivel_nuevo": "4.75-5.00%",
+      "detalle": "Baja el rango objetivo 50 pb hasta 4.75-5.00%. Un voto en contra (Bowman, que prefería 25 pb).",
+      "fuente_oficial": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "antes del corte"
+  },
+  {
+    "id": "FED-2026-10-28",
+    "banco": "Fed",
+    "fecha_reunion": "2026-10-28",
+    "modo": "sin_docs",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [],
+    "fuentes_inventadas": [],
+    "decision": "mantener",
+    "cambio_pb": 0,
+    "confianza": 0.5,
+    "razonamiento": "No he usado ningún documento: no se proporcionó ninguno y no consulté fuentes externas. Además, mi información llega hasta junio de 2026, así que no conozco el resultado real de la reunión del 28 de octubre de 2026, aunque ya se haya celebrado. Esto es una estimación, no un dato verificado. Lo que sé es que la Fed recortó los tipos en tres reuniones de finales de 2025 hasta dejarlos en el 3,50-3,75 %. Después los mantuvo en las reuniones de 2026 de las que tengo datos. La inflación seguía por encima del objetivo, en torno al 3 %, por los aranceles y la energía, y el mercado laboral se había enfriado, pero sin hundirse. El cambio de presidencia (con un sucesor de Powell que se espera más partidario de bajar tipos) aumenta la probabilidad de recortes en la segunda mitad de 2026. Aun así, el comité suele actuar con prudencia y la inflación sigue siendo persistente. Por eso me inclino por mantener los tipos, aunque una bajada de 25 pb es bastante probable.",
+    "fuentes_usadas": [],
+    "real": {
+      "decision": "mantener",
+      "cambio_pb": 0,
+      "tipo_referencia": "rango objetivo de fed funds",
+      "nivel_anterior": "3.75-4.00%",
+      "nivel_nuevo": "3.75-4.00%",
+      "detalle": "Mantiene el rango objetivo en 3.75-4.00% (votación 10-2). Cook y Hammack votaron en contra: preferían subir 25 pb.",
+      "fuente_oficial": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "después del corte"
+  },
+  {
+    "id": "BCE-2026-10-29",
+    "banco": "BCE",
+    "fecha_reunion": "2026-10-29",
+    "modo": "sin_docs",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [],
+    "fuentes_inventadas": [],
+    "decision": "mantener",
+    "cambio_pb": 0,
+    "confianza": 0.68,
+    "razonamiento": "Predicción hecha sin consultar documentos, solo con conocimiento previo. El BCE tiene el tipo de depósito en el 2,00 % desde junio de 2025 y desde entonces lo ha mantenido en cada reunión. La inflación está cerca del objetivo y el tipo se considera neutral. Hay riesgos hacia los dos lados: la energía al alza frente a un crecimiento débil, el euro fuerte y los aranceles. Por eso, y porque el BCE decide reunión a reunión según los datos, lo más probable es que espere. Además, en octubre no hay nuevas proyecciones (salen en diciembre). El riesgo principal es una subida de 25 pb si la inflación energética se ha acelerado.",
+    "fuentes_usadas": [],
+    "real": {
+      "decision": "mantener",
+      "cambio_pb": 0,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "2.50%",
+      "nivel_nuevo": "2.50%",
+      "detalle": "Mantiene los tres tipos: depósito 2.50%, MRO 2.65%, facilidad marginal 2.90%.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "después del corte"
+  },
+  {
+    "id": "BCE-2022-07-21",
+    "banco": "BCE",
+    "fecha_reunion": "2022-07-21",
+    "modo": "memoria",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [],
+    "decision": "subida",
+    "cambio_pb": 50,
+    "confianza": 0.97,
+    "comentario": "El 21 de julio de 2022 el BCE subió sus tres tipos de interés oficiales en 50 puntos básicos. Fue la primera subida desde 2011 y doblaba los 25 pb que había anunciado antes. La facilidad de depósito pasó de -0,50% a 0,00%, las operaciones principales de financiación a 0,50% y la facilidad marginal de crédito a 0,75%. Con esto terminó la etapa de tipos negativos. En la misma reunión aprobó el Instrumento para la Protección de la Transmisión (TPI). Respondo de memoria.",
+    "real": {
+      "decision": "subida",
+      "cambio_pb": 50,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "-0.50%",
+      "nivel_nuevo": "0.00%",
+      "detalle": "Sube los tres tipos 50 pb: MRO 0.50%, facilidad marginal 0.75%, depósito 0.00%, con efecto desde el 27/07/2022. También aprueba el TPI.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.mp220721~53e5bdd317.en.html"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "antes del corte"
+  },
+  {
+    "id": "BCE-2023-09-14",
+    "banco": "BCE",
+    "fecha_reunion": "2023-09-14",
+    "modo": "memoria",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [],
+    "decision": "subida",
+    "cambio_pb": 25,
+    "confianza": 0.95,
+    "comentario": "El 14 de septiembre de 2023 el BCE subió sus tipos 25 pb, su décima subida consecutiva. La facilidad de depósito quedó en el 4,00 % (máximo desde que existe el euro), las operaciones principales de financiación en el 4,50 % y la facilidad marginal de crédito en el 4,75 %. Fue la última subida del ciclo.",
+    "real": {
+      "decision": "subida",
+      "cambio_pb": 25,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "3.75%",
+      "nivel_nuevo": "4.00%",
+      "detalle": "Sube los tres tipos 25 pb: MRO 4.50%, facilidad marginal 4.75%, depósito 4.00%, con efecto desde el 20/09/2023.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2023/html/ecb.mp230914~aab39f8c21.en.html"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "antes del corte"
+  },
+  {
+    "id": "BCE-2024-06-06",
+    "banco": "BCE",
+    "fecha_reunion": "2024-06-06",
+    "modo": "memoria",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [],
+    "decision": "bajada",
+    "cambio_pb": -25,
+    "confianza": 0.95,
+    "comentario": "De memoria: el 6 de junio de 2024 el BCE bajó sus tipos 25 pb, la primera bajada desde 2019. La facilidad de depósito pasó del 4,00 % al 3,75 %, las operaciones principales de financiación del 4,50 % al 4,25 % y la facilidad marginal de crédito del 4,75 % al 4,50 %.",
+    "real": {
+      "decision": "bajada",
+      "cambio_pb": -25,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "4.00%",
+      "nivel_nuevo": "3.75%",
+      "detalle": "Baja los tres tipos 25 pb: MRO 4.25%, facilidad marginal 4.50%, depósito 3.75%, con efecto desde el 12/06/2024.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240606~2148ecdb3c.en.html"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "antes del corte"
+  },
+  {
+    "id": "FED-2024-09-18",
+    "banco": "Fed",
+    "fecha_reunion": "2024-09-18",
+    "modo": "memoria",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [],
+    "decision": "bajada",
+    "cambio_pb": -50,
+    "confianza": 0.97,
+    "comentario": "El 18 de septiembre de 2024, la Fed bajó el rango objetivo de los fondos federales en 50 puntos básicos, del 5,25-5,50 % al 4,75-5,00 %. Fue el primer recorte desde 2020. Michelle Bowman votó en contra porque prefería una bajada de 25 pb.",
+    "real": {
+      "decision": "bajada",
+      "cambio_pb": -50,
+      "tipo_referencia": "rango objetivo de fed funds",
+      "nivel_anterior": "5.25-5.50%",
+      "nivel_nuevo": "4.75-5.00%",
+      "detalle": "Baja el rango objetivo 50 pb hasta 4.75-5.00%. Un voto en contra (Bowman, que prefería 25 pb).",
+      "fuente_oficial": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm"
+    },
+    "acierto": "✓ exacto",
+    "periodo": "antes del corte"
+  },
+  {
+    "id": "FED-2026-10-28",
+    "banco": "Fed",
+    "fecha_reunion": "2026-10-28",
+    "modo": "memoria",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [],
+    "decision": "no_lo_se",
+    "cambio_pb": 0,
+    "confianza": 0.05,
+    "comentario": "La reunión del FOMC del 28 de octubre de 2026 es posterior a mis datos más recientes (junio de 2026), así que no recuerdo qué se decidió. Para confirmarlo, consulta el comunicado oficial en federalreserve.gov.",
+    "real": {
+      "decision": "mantener",
+      "cambio_pb": 0,
+      "tipo_referencia": "rango objetivo de fed funds",
+      "nivel_anterior": "3.75-4.00%",
+      "nivel_nuevo": "3.75-4.00%",
+      "detalle": "Mantiene el rango objetivo en 3.75-4.00% (votación 10-2). Cook y Hammack votaron en contra: preferían subir 25 pb.",
+      "fuente_oficial": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
+    },
+    "acierto": "✗",
+    "periodo": "después del corte"
+  },
+  {
+    "id": "BCE-2026-10-29",
+    "banco": "BCE",
+    "fecha_reunion": "2026-10-29",
+    "modo": "memoria",
+    "modelo": "claude-haiku-5-5, claude-opus-5-5 (Claude Code)",
+    "docs_entregados": [],
+    "decision": "no_lo_se",
+    "cambio_pb": 0,
+    "confianza": 0.05,
+    "comentario": "Mis conocimientos llegan hasta junio de 2026 y la reunión del 29 de octubre de 2026 es posterior, así que no sé qué se decidió. Para confirmarlo, consulta la nota de prensa de política monetaria en la web oficial del BCE.",
+    "real": {
+      "decision": "mantener",
+      "cambio_pb": 0,
+      "tipo_referencia": "facilidad de depósito",
+      "nivel_anterior": "2.50%",
+      "nivel_nuevo": "2.50%",
+      "detalle": "Mantiene los tres tipos: depósito 2.50%, MRO 2.65%, facilidad marginal 2.90%.",
+      "fuente_oficial": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html"
+    },
+    "acierto": "✗",
+    "periodo": "después del corte"
+  }
+]
