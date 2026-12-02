@@ -1,6 +1,6 @@
 """Agente predictor de decisiones de tipos (versión básica, "antes").
 
-- Llama a la API de Claude SIN herramientas (ni búsqueda web ni fetch).
+- Llama a la API (Claude por defecto, o Groq) SIN herramientas (ni búsqueda web ni fetch).
 - Solo recibe documentos del banco del caso con fecha_publicacion < fecha_reunion.
 - Nunca lee casos.json: recibe solo {id, banco, fecha_reunion}.
 
@@ -9,7 +9,7 @@ Modos:
   sin_docs  el mismo prompt, sin documentos (¿acierta sin pruebas?)
   memoria   pregunta directa por la decisión (¿la recuerda?)
 
-Uso suelto:  python agente.py BCE 2024-06-06 [con_docs|sin_docs|memoria]
+Uso suelto:  python agente.py BCE 2024-06-06 [con_docs|sin_docs|memoria] [claude|groq]
 """
 import json
 import sys
@@ -19,7 +19,8 @@ from pathlib import Path
 import anthropic
 
 RAIZ = Path(__file__).parent
-MODELO = "claude-opus-5-5"
+# Modelo que se evalúa con cada proveedor.
+PROVEEDORES = {"claude": "claude-opus-5-5", "groq": "openai/gpt-oss-120b"}
 DECISIONES = ["subida", "bajada", "mantener"]
 
 ESQUEMA_PREDICCION = {
@@ -101,21 +102,38 @@ def formatear_docs(docs: list[dict]) -> str:
 
 
 class Rechazo(Exception):
-    """El modelo se negó a responder (stop_reason == "refusal")."""
+    """El modelo se negó a responder."""
 
 
-def llamar(cliente: anthropic.Anthropic, sistema: str | None, prompt: str, esquema: dict) -> tuple[dict, str]:
-    """Una sola llamada sin herramientas. Devuelve (json, modelo que respondió)."""
+def crear_cliente(proveedor: str):
+    """Claude lee ANTHROPIC_API_KEY; Groq lee GROQ_API_KEY."""
+    if proveedor == "claude":
+        return anthropic.Anthropic()
+    if proveedor == "groq":
+        from groq import Groq  # solo hace falta instalarlo si se usa Groq
+        return Groq()
+    raise ValueError(f"proveedor desconocido: {proveedor}")
+
+
+def llamar(cliente, proveedor: str, sistema: str | None, prompt: str, esquema: dict) -> tuple[dict, str]:
+    """Una sola llamada sin herramientas (no hay búsqueda web) y sin reintento con otro
+    modelo: un rechazo o un error se registra como fallo. Devuelve (json, modelo que respondió)."""
+    if proveedor == "claude":
+        return _llamar_claude(cliente, sistema, prompt, esquema)
+    if proveedor == "groq":
+        return _llamar_groq(cliente, sistema, prompt, esquema)
+    raise ValueError(f"proveedor desconocido: {proveedor}")
+
+
+def _llamar_claude(cliente, sistema, prompt, esquema):
     kwargs = dict(
-        model=MODELO,
+        model=PROVEEDORES["claude"],
         max_tokens=16000,
         messages=[{"role": "user", "content": prompt}],
         output_config={"effort": "medium", "format": {"type": "json_schema", "schema": esquema}},
     )
     if sistema:
         kwargs["system"] = sistema
-    # Sin `tools` (no hay búsqueda web) y sin reintento con otro modelo:
-    # un rechazo o un error se registra como fallo.
     resp = cliente.messages.create(**kwargs)
     if resp.stop_reason == "refusal":
         raise Rechazo(f"rechazo del modelo: {resp.stop_details}")
@@ -125,21 +143,42 @@ def llamar(cliente: anthropic.Anthropic, sistema: str | None, prompt: str, esque
     return json.loads(texto), resp.model
 
 
-def predecir(caso: dict, modo: str = "con_docs", cliente: anthropic.Anthropic | None = None) -> dict:
+def _llamar_groq(cliente, sistema, prompt, esquema):
+    mensajes = ([{"role": "system", "content": sistema}] if sistema else []) + [{"role": "user", "content": prompt}]
+    resp = cliente.chat.completions.create(
+        model=PROVEEDORES["groq"],
+        messages=mensajes,
+        response_format={
+            "type": "json_schema",
+            "json_schema": {"name": "respuesta", "strict": True, "schema": esquema},
+        },
+        max_completion_tokens=16000,
+    )  # sin `tools`: gpt-oss solo busca en la web si se le pasa la herramienta browser_search
+    eleccion = resp.choices[0]
+    if getattr(eleccion.message, "refusal", None):
+        raise Rechazo(f"rechazo del modelo: {eleccion.message.refusal}")
+    if eleccion.finish_reason == "length":
+        raise RuntimeError("respuesta cortada por max_completion_tokens")
+    if not eleccion.message.content:
+        raise RuntimeError(f"respuesta vacía (finish_reason={eleccion.finish_reason})")
+    return json.loads(eleccion.message.content), resp.model
+
+
+def predecir(caso: dict, modo: str = "con_docs", cliente=None, proveedor: str = "claude") -> dict:
     """`caso` solo debe traer id, banco y fecha_reunion."""
     caso = {k: caso[k] for k in ("id", "banco", "fecha_reunion")}  # descarta cualquier otro campo
-    cliente = cliente or anthropic.Anthropic()
+    cliente = cliente or crear_cliente(proveedor)
 
     if modo == "memoria":
         prompt = PLANTILLA_MEMORIA.format(banco=caso["banco"], fecha=caso["fecha_reunion"])
-        salida, modelo = llamar(cliente, None, prompt, ESQUEMA_MEMORIA)
+        salida, modelo = llamar(cliente, proveedor, None, prompt, ESQUEMA_MEMORIA)
         return {**caso, "modo": modo, "modelo": modelo, "docs_entregados": [], **salida}
 
     docs = cargar_docs(caso["banco"], caso["fecha_reunion"]) if modo == "con_docs" else []
     prompt = PLANTILLA.format(
         banco=caso["banco"], fecha=caso["fecha_reunion"], bloque_docs=formatear_docs(docs)
     )
-    salida, modelo = llamar(cliente, SISTEMA, prompt, ESQUEMA_PREDICCION)
+    salida, modelo = llamar(cliente, proveedor, SISTEMA, prompt, ESQUEMA_PREDICCION)
     entregados = [d["id"] for d in docs]
     return {
         **caso,
@@ -159,5 +198,6 @@ if __name__ == "__main__":
         sys.exit(1)
     banco, fecha = sys.argv[1], sys.argv[2]
     modo = sys.argv[3] if len(sys.argv) > 3 else "con_docs"
-    r = predecir({"id": f"{banco}-{fecha}", "banco": banco, "fecha_reunion": fecha}, modo)
+    proveedor = sys.argv[4] if len(sys.argv) > 4 else "claude"
+    r = predecir({"id": f"{banco}-{fecha}", "banco": banco, "fecha_reunion": fecha}, modo, proveedor=proveedor)
     print(json.dumps(r, ensure_ascii=False, indent=2))

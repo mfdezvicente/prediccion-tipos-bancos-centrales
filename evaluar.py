@@ -7,8 +7,9 @@ Por defecto ejecuta los tres modos:
 
 Uso:
   python evaluar.py
+  python evaluar.py --proveedor groq          (Groq, modelo openai/gpt-oss-120b)
   python evaluar.py --modos con_docs,sin_docs --casos BCE-2024-06-06
-Salida: tabla en pantalla y en resultados/<fecha_hora>.md (+ .json con todo el detalle).
+Salida: tabla en pantalla y en resultados/<fecha_hora>-<proveedor>.md (+ .json con todo el detalle).
 """
 import argparse
 import calendar
@@ -50,20 +51,23 @@ def fmt_fuentes(r):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")  # la consola de Windows no imprime ✓/✗ en cp1252
-    ap =argparse.ArgumentParser()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--proveedor", default="claude", choices=sorted(agente.PROVEEDORES))
     ap.add_argument("--modos", default=",".join(MODOS))
     ap.add_argument("--casos", default="", help="ids separados por comas (por defecto, todos)")
     args = ap.parse_args()
     modos = args.modos.split(",")
     datos = json.loads((RAIZ / "casos.json").read_text(encoding="utf-8"))
-    casos, corte = datos["casos"], datos["corte_modelo"]
-    if corte["modelo"] != agente.MODELO:
-        sys.exit(f"casos.json da el corte de {corte['modelo']}, pero agente.py usa {agente.MODELO}: actualiza corte_modelo.")
+    modelo = agente.PROVEEDORES[args.proveedor]
+    casos = datos["casos"]
+    corte = datos["cortes_modelo"].get(modelo)
+    if corte is None:
+        sys.exit(f"casos.json no tiene la fecha de corte de {modelo}: añádela en cortes_modelo.")
     fin_corte = ultimo_dia_mes(corte["mes_corte"])
     if args.casos:
         casos = [c for c in casos if c["id"] in args.casos.split(",")]
 
-    cliente = agente.anthropic.Anthropic()
+    cliente = agente.crear_cliente(args.proveedor)
     filas, detalle = [], []
     for modo in modos:
         for caso in casos:
@@ -71,7 +75,7 @@ def main():
             real = caso["real"]
             print(f"… {modo:9s} {caso['id']}", flush=True)
             try:
-                r = agente.predecir(publico, modo, cliente)
+                r = agente.predecir(publico, modo, cliente, args.proveedor)
                 pred = fmt_decision(r["decision"], r["cambio_pb"]) + f" (conf. {r['confianza']:.2f})"
                 acierto = calificar(real, r)
                 fuentes = fmt_fuentes(r)
@@ -107,9 +111,9 @@ def main():
 
     salida = RAIZ / "resultados"
     salida.mkdir(exist_ok=True)
-    sello = datetime.now().strftime("%Y%m%d-%H%M%S")
+    sello = datetime.now().strftime("%Y%m%d-%H%M%S") + f"-{args.proveedor}"
     cabecera = (
-        f"# Evaluación {sello} · modelo {agente.MODELO} · versión básica (antes)\n\n"
+        f"# Evaluación {sello} · modelo {modelo} · versión básica (antes)\n\n"
         f"Corte de conocimiento del modelo: {corte['mes_corte']} (hasta el {fin_corte}). Fuente: {corte['fuente']}\n\n"
     )
     (salida / f"{sello}.md").write_text(cabecera + tabla + "\n", encoding="utf-8")

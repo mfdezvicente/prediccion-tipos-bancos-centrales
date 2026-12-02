@@ -1,10 +1,16 @@
 {
   "_nota": "Respuestas reales (campo 'real'). El agente NUNCA recibe este archivo: evaluar.py solo le pasa id, banco y fecha_reunion. Decisiones verificadas en los comunicados oficiales el 2026-12-02.",
-  "corte_modelo": {
-    "modelo": "claude-opus-5-5",
-    "mes_corte": "2026-06",
-    "fuente": "Documentación de la API de Anthropic, guía de migración a Claude Opus 5.5: 'Knowledge cutoff June 2026'. Se toma el 30/06/2026 como último día dentro del corte.",
-    "regla_seleccion_casos_posteriores": "Última reunión de cada banco entre julio y noviembre de 2026, elegida por fecha y no por resultado."
+  "regla_seleccion_casos_2026": "Última reunión de cada banco entre julio y noviembre de 2026, elegida por fecha y no por resultado.",
+  "cortes_modelo": {
+    "_nota": "Se toma el último día del mes de corte como último día dentro del corte.",
+    "claude-opus-5-5": {
+      "mes_corte": "2026-06",
+      "fuente": "Documentación de la API de Anthropic, guía de migración a Claude Opus 5.5: 'Knowledge cutoff June 2026'."
+    },
+    "openai/gpt-oss-120b": {
+      "mes_corte": "2024-06",
+      "fuente": "Model card de OpenAI 'gpt-oss-120b & gpt-oss-20b' (5/8/2025): knowledge cutoff June 2024. Groq no indica el corte en su ficha."
+    }
   },
   "casos": [
     {
