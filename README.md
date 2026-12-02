@@ -54,11 +54,30 @@ Si Windows no encuentra `claude` tras instalarlo, añade su carpeta al PATH:
 ## Opciones de evaluación
 
 ```powershell
-python evaluar.py --proveedor claude_code                         # los tres modos
+python evaluar.py --proveedor claude_code                         # los tres modos, versión v1
 python evaluar.py --proveedor claude_code --modos con_docs        # solo un modo
 python evaluar.py --proveedor groq --casos BCE-2026-09-10         # un caso
+
+# Evaluación estándar: casos posteriores al corte, con documentos, 3 repeticiones
+python evaluar.py --proveedor claude_code --version v2 --modos con_docs --periodo despues --repeticiones 3
+
+# Predecir las reuniones aún sin decidir ("real": null en casos.json)
+python evaluar.py --proveedor claude_code --version v2 --modos con_docs --pendientes --repeticiones 3
+
+# Repetir solo las llamadas que fallaron (p. ej. por el límite de uso)
+python evaluar.py --reintentar-fallos resultados/<archivo>.json
 ```
 
 Modos: `con_docs` (con los documentos filtrados), `sin_docs` (mismo prompt sin
 documentos) y `memoria` (pregunta directa: ¿recuerda la decisión?). La tabla
-marca si cada reunión es anterior o posterior al corte del modelo.
+marca si cada reunión es anterior o posterior al corte del modelo, y añade la
+puntuación de Brier y el tiempo, los tokens y el coste de cada modo.
+
+Versiones del agente:
+
+- `v1` («antes»): prompt genérico y todos los documentos anteriores del banco.
+- `v2` («después»): análisis guiado en cinco pasos, probabilidad de cada opción
+  y solo documentos recientes (como máximo 4, de los últimos 120 días).
+
+Cuando se conozca una decisión pendiente, se anota en `casos.json` (campo
+`real`) y se vuelve a ejecutar la evaluación sin `--pendientes`.
